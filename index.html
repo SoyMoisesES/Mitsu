@@ -2,2182 +2,1519 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <!-- Optimización específica para iPhone 15 / 15 Pro Max con soporte Dynamic Island y barra inferior -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Mitsu 三つ" />
+  <meta name="apple-mobile-web-app-title" content="Mitsu" />
   <meta name="theme-color" content="#F6F3EC" />
-  <title>Mitsu (三つ) — Tres miradas al día</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tipografías editoriales japonesas y sans-serif limpia -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            washi: '#F6F3EC',
-            hinoki: '#EFE9DE',
-            cedar: '#B89778',
-            sumi: '#25221E',
-            sumiMuted: '#6E675F',
-            sumiLight: '#9A9186',
-            shoji: '#DFD8CC',
-            matcha: '#5F7453',
-            terracotta: '#C85A32',
-            amberFlame: '#E07A3A',
-            hanko: '#B83B2B',
-          },
-          fontFamily: {
-            serifEditorial: ['"Cormorant Garamond"', '"Noto Serif JP"', 'serif'],
-            jp: ['"Noto Serif JP"', 'serif'],
-            sansClean: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>Mitsu 三つ — Cafetería Fotográfica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+JP:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       SISTEMA DE DISEÑO ARQUITECTÓNICO JAPONÉS (KISSATEN / WABI-SABI)
-       Optimizado para iPhone 15 (393x852 pt) y iPhone 15 Pro Max (430x932 pt)
-       ========================================================================== */
     :root {
-      --bg-washi: #F6F3EC;
-      --bg-hinoki: #EFE9DE;
-      --accent-cedar: #B89778;
-      --text-sumi: #25221E;
-      --border-shoji: #DFD8CC;
-      --accent-matcha: #5F7453;
-      --accent-flame: #C85A32;
-      --accent-amber: #E07A3A;
-      --accent-hanko: #B83B2B;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --washi: #F6F3EC;
+      --washi-elevated: #FCFBF7;
+      --hinoki: #EFE9DE;
+      --hinoki-dark: #DFD5C3;
+      --sumi: #25221E;
+      --sumi-soft: #6B645B;
+      --matcha: #5F7453;
+      --matcha-soft: #E5ECE1;
+      --hanko: #B83B2B;
+      --hanko-soft: #F7E5E2;
+      --flame: #D97724;
+      --flame-glow: rgba(217, 119, 36, 0.25);
+      --border: rgba(37, 34, 30, 0.1);
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      overscroll-behavior: none;
-      background-color: #E7E1D5;
-      color: var(--text-sumi);
+      background-color: #E7E0D2;
+      color: var(--sumi);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
     }
 
-    /* Textura sutil de papel washi artesanal mediante gradientes puros */
-    .washi-texture {
-      background-color: var(--bg-washi);
-      background-image:
-        radial-gradient(rgba(184, 151, 120, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(37, 34, 30, 0.03) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
-    }
-
-    /* Contenedor responsivo: 100% nativo en iPhone, marco elegante en escritorio */
-    .iphone-shell {
-      position: relative;
+    .phone-shell {
       width: 100%;
-      height: 100dvh;
-      margin: 0 auto;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: var(--washi);
+      background-image: radial-gradient(rgba(37, 34, 30, 0.03) 1px, transparent 0);
+      background-size: 18px 18px;
+      position: relative;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-    }
-
-    @media (min-width: 500px) {
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-image:
-          linear-gradient(to right, rgba(184, 151, 120, 0.14) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(184, 151, 120, 0.14) 1px, transparent 1px);
-        background-size: 48px 48px;
-      }
-
-      .iphone-shell {
-        max-width: 430px; /* Proporción exacta iPhone 15 Pro Max */
-        height: min(932px, 95dvh);
-        border-radius: 46px;
-        border: 7px solid #25221E;
-        box-shadow:
-          0 30px 70px -15px rgba(37, 34, 30, 0.25),
-          0 0 0 1px rgba(223, 216, 204, 0.7);
-      }
-    }
-
-    /* Scroll interno suave sin barra visible */
-    .scroll-area {
-      flex: 1;
-      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(37, 34, 30, 0.14);
       overflow-x: hidden;
-      overscroll-behavior-y: contain;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .scroll-area::-webkit-scrollbar {
-      display: none;
     }
 
-    /* Tarjeta arquitectónica estilo panel Shoji / Madera Hinoki */
-    .shoji-card {
-      background-color: rgba(239, 233, 222, 0.65);
-      border: 1px solid var(--border-shoji);
-      border-radius: 20px;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    .serif-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      letter-spacing: -0.01em;
     }
 
-    .shoji-card:active {
-      transform: scale(0.985);
+    .jp-sub {
+      font-family: 'Noto Serif JP', serif;
     }
 
-    /* Sello japonés Hanko */
-    .hanko-stamp {
+    header.topbar {
+      padding: calc(var(--safe-top) + 12px) 20px 14px;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hanko-seal {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--hanko);
+      color: var(--hanko);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+      background: rgba(184, 59, 43, 0.04);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--sumi-soft);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--washi-elevated);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .streak-pill.lit {
+      border-color: rgba(217, 119, 36, 0.45);
+      box-shadow: 0 4px 14px var(--flame-glow);
+    }
+
+    .flame-icon {
+      font-size: 16px;
+      filter: grayscale(1) opacity(0.45);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .streak-pill.lit .flame-icon {
+      filter: none;
+      animation: flicker 2.2s infinite ease-in-out;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.12) rotate(2deg); }
+    }
+
+    main {
+      flex: 1;
+      padding: 18px 18px calc(var(--safe-bottom) + 88px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--washi-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(37, 34, 30, 0.04);
+    }
+
+    .card-hinoki {
+      background: var(--hinoki);
+      border: 1px solid rgba(37, 34, 30, 0.08);
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sumi-soft);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .auth-container {
+      padding: calc(var(--safe-top) + 28px) 22px calc(var(--safe-bottom) + 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100dvh;
+      gap: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--hinoki);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--sumi-soft);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--washi-elevated);
+      color: var(--sumi);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sumi-soft);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hinoki-dark);
+      background: var(--washi);
+      color: var(--sumi);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--matcha);
+      background: #FFFFFF;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid var(--accent-hanko);
-      color: var(--accent-hanko);
-      font-family: 'Noto Serif JP', serif;
+      gap: 8px;
+      padding: 10px 16px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--sumi);
+      color: var(--washi);
+    }
+
+    .btn-matcha {
+      background: var(--matcha);
+      color: #FFFFFF;
+    }
+
+    .btn-hanko {
+      background: var(--hanko);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--hinoki-dark);
+      color: var(--sumi);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .theme-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .theme-title {
+      margin: 2px 0 4px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--washi-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      transform: rotate(-3deg);
-      box-shadow: inset 0 0 0 1px rgba(184, 59, 43, 0.15);
+      margin-top: 6px;
     }
 
-    /* Animación orgánica de la llamita de racha */
-    @keyframes flameFlicker {
-      0%, 100% {
-        transform: scale(1) rotate(-1.5deg);
-        filter: drop-shadow(0 2px 6px rgba(224, 122, 58, 0.45));
-      }
-      35% {
-        transform: scale(1.06, 0.96) rotate(1.5deg);
-        filter: drop-shadow(0 4px 10px rgba(200, 90, 50, 0.55));
-      }
-      70% {
-        transform: scale(0.97, 1.04) rotate(-0.8deg);
-        filter: drop-shadow(0 3px 8px rgba(224, 122, 58, 0.5));
-      }
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
     }
 
-    .flame-active {
-      animation: flameFlicker 2.6s ease-in-out infinite;
-      transform-origin: bottom center;
+    .photo-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Animación de obturador de cámara */
-    @keyframes shutterFlash {
-      0% { opacity: 0.9; }
-      100% { opacity: 0; }
+    .slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .shutter-flash {
-      animation: shutterFlash 0.32s ease-out forwards;
+    .slot-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--hinoki);
+      color: var(--sumi);
     }
 
-    /* Navegación inferior estilo vidrio esmerilado iOS */
-    .ios-tab-bar {
-      background: rgba(246, 243, 236, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border-shoji);
-      padding-bottom: max(10px, var(--safe-bottom));
+    .slot-badge.done {
+      background: var(--matcha-soft);
+      color: var(--matcha);
     }
 
-    /* Transiciones de hojas modales */
-    .sheet-backdrop {
-      background: rgba(37, 34, 30, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      transition: opacity 0.25s ease;
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      border: 1.5px dashed var(--hinoki-dark);
+      background: var(--washi);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 16px;
     }
 
-    .sheet-panel {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    .photo-frame.has-img {
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0;
     }
 
-    /* Botón táctil mínimo 44px */
-    .touch-target {
-      min-width: 44px;
-      min-height: 44px;
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cloud-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(37, 34, 30, 0.78);
+      color: #fff;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .slot-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rescue-card {
+      background: var(--hanko-soft);
+      border: 1px solid rgba(184, 59, 43, 0.25);
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sumi-soft);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--washi);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.completed {
+      background: var(--matcha);
+      color: #fff;
+      border-color: var(--matcha);
+    }
+
+    .cal-day.rescued {
+      background: var(--flame);
+      color: #fff;
+      border-color: var(--flame);
+    }
+
+    .cal-day.today {
+      outline: 2px solid var(--sumi);
+      outline-offset: 1px;
+    }
+
+    .cal-day .mini-dot {
+      font-size: 9px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      padding: 10px 14px calc(var(--safe-bottom) + 8px);
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--sumi-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--sumi);
+      background: var(--hinoki);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sumi);
+      color: var(--washi);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--washi);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .time-row input[type="time"] {
+      border: 1px solid var(--hinoki-dark);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--washi-elevated);
+      color: var(--sumi);
     }
   </style>
 </head>
 <body>
+  <div class="phone-shell">
+    <div id="toast" class="toast hidden"></div>
 
-  <!-- CONTENEDOR PRINCIPAL ESTILO IPHONE 15 / 15 PRO MAX -->
-  <div id="app" class="iphone-shell washi-texture">
-
-    <!-- ENCABEZADO ARQUITECTÓNICO SUPERIOR -->
-    <header
-      class="shrink-0 px-5 pb-3 flex items-center justify-between border-b border-shoji bg-washi/90 backdrop-blur-md z-20"
-      style="padding-top: max(14px, env(safe-area-inset-top));"
-    >
-      <!-- Identidad Mitsu -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-hinoki border border-shoji flex items-center justify-center shadow-xs">
-          <!-- Emblema arquitectónico de 3 pilares / listones shoji -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25221E" stroke-width="1.6" stroke-linecap="round">
-            <line x1="6" y1="4" x2="6" y2="20" />
-            <line x1="12" y1="4" x2="12" y2="20" />
-            <line x1="18" y1="4" x2="18" y2="20" />
-            <line x1="3.5" y1="8" x2="20.5" y2="8" stroke="#B89778" stroke-width="1.3" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-baseline gap-1.5">
-            <h1 class="font-serifEditorial text-2xl font-bold tracking-tight text-sumi leading-none">Mitsu</h1>
-            <span class="font-jp text-xs text-cedar font-medium">三つ</span>
-          </div>
-          <p id="header-date-label" class="text-[11px] text-sumiMuted tracking-wide mt-0.5">Cargando...</p>
-        </div>
+    <!-- VISTA 0: INICIO DE SESIÓN Y REGISTRO EN LA NUBE -->
+    <section id="authView" class="auth-container">
+      <div style="text-align:center;">
+        <div class="hanko-seal" style="margin:0 auto 12px; width:46px; height:46px; font-size:17px;">三つ</div>
+        <h1 class="serif-title" style="margin:0; font-size:34px;">Mitsu</h1>
+        <p style="margin:4px 0 0; font-size:13px; color:var(--sumi-soft);">
+          Cafetería fotográfica minimalista · Nube Google One 400 GB
+        </p>
       </div>
 
-      <!-- Indicador de Llamita de Racha + Acceso rápido -->
-      <div class="flex items-center gap-2">
-        <button
-          id="streak-pill-btn"
-          type="button"
-          aria-label="Estado de racha"
-          class="touch-target px-3 py-1.5 rounded-full bg-hinoki border border-shoji flex items-center gap-1.5 active:scale-95 transition-transform"
-        >
-          <span id="streak-flame-icon" class="inline-flex items-center justify-center">
-            <!-- SVG dinámico de llamita -->
-          </span>
-          <span id="streak-count-text" class="text-xs font-semibold text-sumi tabular-nums">0 días</span>
-        </button>
-      </div>
-    </header>
+      <div class="card">
+        <div class="auth-tabs">
+          <button id="tabLoginBtn" class="auth-tab active" onclick="switchAuthTab('login')">Iniciar sesión</button>
+          <button id="tabRegisterBtn" class="auth-tab" onclick="switchAuthTab('register')">Registrarse en nube</button>
+        </div>
 
-    <!-- ÁREA DE CONTENIDO DESPLAZABLE -->
-    <main id="main-scroll" class="scroll-area px-5 pt-4 pb-28">
-
-      <!-- ====================================================================
-           VISTA 1: HOY (TRÍPTICO DIARIO DE 3 FOTOGRAFÍAS)
-           ==================================================================== -->
-      <section id="view-today" class="space-y-4">
-
-        <!-- Banner de Racha en Riesgo / Rescate con Foto Saltando -->
-        <div id="rescue-banner" class="hidden rounded-2xl bg-hinoki border border-terracotta/40 p-4 shadow-xs relative overflow-hidden">
-          <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="hanko-stamp text-[10px] px-1.5 py-0.5 rounded-xs">救済</span>
-                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Llama en reposo</span>
-              </div>
-              <h2 class="font-serifEditorial text-lg font-bold text-sumi leading-snug">
-                Ayer faltaron fotografías para completar tu tríptico
-              </h2>
-              <p class="text-xs text-sumiMuted leading-relaxed">
-                Sube o toma una fotografía tuya <strong class="text-sumi">saltando</strong> para reavivar tu llamita y conservar tu racha.
-              </p>
-            </div>
+        <form id="authForm" style="margin-top:16px;" onsubmit="handleAuthSubmit(event)">
+          <div id="nameField" class="field hidden">
+            <label>Tu nombre o apodo</label>
+            <input type="text" id="authName" placeholder="Ej. Kenji Sato" autocomplete="name" />
           </div>
-          <button
-            id="open-rescue-btn"
-            type="button"
-            class="mt-3 w-full touch-target rounded-xl bg-terracotta text-washi font-medium text-xs tracking-wide py-3 px-4 flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-transform"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5" r="2" />
-              <path d="M9 12l3-3 3 3" />
-              <path d="M12 9v6l-3 4" />
-              <path d="M12 15l3 4" />
-            </svg>
-            <span>Salvar racha (Foto saltando)</span>
+
+          <div class="field">
+            <label>Usuario o correo electrónico</label>
+            <input type="text" id="authUser" placeholder="Ej. kenji@gmail.com" required autocomplete="username" />
+          </div>
+
+          <div class="field">
+            <label>Contraseña</label>
+            <input type="password" id="authPass" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="btn btn-primary">
+            Entrar a la cafetería
           </button>
+        </form>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="field" style="margin-bottom:6px;">
+            <label>URL de Google Apps Script (Ya conectada)</label>
+            <input type="url" id="cloudUrlInput" onchange="saveCloudUrl(this.value)" />
+          </div>
+          <p id="cloudModeHint" style="margin:0; font-size:11px; color:var(--matcha); line-height:1.4; font-weight:600;">
+            ✓ Conectada a tu Google Drive (400 GB). Al registrarte, se creará automáticamente el archivo usuarios_mitsu.json en tu nube.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appShell" class="hidden" style="display:flex; flex-direction:column; min-height:100dvh;">
+      <header class="topbar">
+        <div class="brand">
+          <div class="hanko-seal">三つ</div>
+          <div class="brand-text">
+            <h1 class="serif-title">Mitsu</h1>
+            <span id="headerUserLabel">Nube Google One 400 GB</span>
+          </div>
         </div>
 
-        <!-- Cabecera de Progreso Diario -->
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.14em] text-sumiMuted font-medium">Ritual visual de hoy</p>
-            <h2 class="font-serifEditorial text-xl font-semibold text-sumi">Tres miradas esenciales</h2>
-          </div>
-          <!-- Indicador de 3 cuentas de madera / matcha -->
-          <div class="flex items-center gap-2 bg-hinoki/80 border border-shoji px-3 py-1.5 rounded-full">
-            <div id="progress-dots" class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-shoji transition-colors"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-shoji transition-colors"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-shoji transition-colors"></span>
-            </div>
-            <span id="progress-label" class="text-xs font-semibold text-sumi tabular-nums ml-0.5">0/3</span>
+        <div class="header-actions">
+          <div id="streakPill" class="streak-pill" title="Racha diaria">
+            <span class="flame-icon">🔥</span>
+            <span id="streakCount">0</span>
           </div>
         </div>
+      </header>
 
-        <!-- TARJETA 1: TEMÁTICA ESPECIAL DEL DÍA (ALEATORIA) -->
-        <article
-          id="slot-card-1"
-          data-slot="1"
-          class="shoji-card p-3.5 cursor-pointer relative overflow-hidden"
-        >
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-washi border border-shoji flex items-center justify-center font-serifEditorial text-xs font-bold text-sumi">一</span>
+      <main>
+        <!-- PESTAÑA 1: HOY (3 FOTOS) -->
+        <section id="viewToday" style="display:flex; flex-direction:column; gap:14px;">
+          <div id="rescueBanner" class="card rescue-card hidden">
+            <div class="section-kicker" style="color:var(--hanko);">Racha en pausa</div>
+            <h3 class="serif-title" style="margin:2px 0 6px; font-size:21px;">Ayer faltaron fotografías</h3>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--sumi); line-height:1.45;">
+              Puedes salvar tu llamita subiendo ahora mismo una <b>fotografía tuya saltando</b>. Se guardará en tu nube de Google One.
+            </p>
+            <label class="btn btn-hanko">
+              🦘 Salvar racha (Foto saltando)
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleJumpRescue(event)" />
+            </label>
+          </div>
+
+          <div class="card card-hinoki">
+            <div class="theme-banner">
               <div>
-                <span class="text-[10px] uppercase tracking-widest text-sumiMuted block leading-none">Temática del día</span>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <h3 id="daily-theme-title" class="font-serifEditorial text-lg font-bold text-sumi leading-none">Color: rojo</h3>
-                  <span id="daily-color-swatch" class="hidden w-3.5 h-3.5 rounded-full border border-sumi/20 shrink-0"></span>
+                <div class="section-kicker" id="todayDateLabel">Hoy</div>
+                <div style="font-size:12px; color:var(--sumi-soft);">Temática especial de hoy</div>
+                <h2 class="serif-title theme-title" id="dailyThemeTitle">—</h2>
+                <div id="dailyColorChip" class="color-chip hidden">
+                  <span id="dailyColorDot" class="color-dot"></span>
+                  <span id="dailyColorName">Color</span>
                 </div>
               </div>
-            </div>
-            <span id="slot-status-1" class="text-[11px] font-medium text-sumiMuted px-2.5 py-1 rounded-full bg-washi border border-shoji">
-              Pendiente
-            </span>
-          </div>
-
-          <!-- Marco Fotográfico 1 -->
-          <div id="slot-frame-1" class="relative w-full aspect-[16/10] rounded-xl bg-washi border border-shoji/90 overflow-hidden flex flex-col items-center justify-center text-center p-4">
-            <!-- Se rellena dinámicamente con placeholder arquitectónico o fotografía capturada -->
-          </div>
-        </article>
-
-        <!-- FILA INFERIOR DEL TRÍPTICO: TEMÁTICA LIBRE (2) Y AUTORRETRATO (3) -->
-        <div class="grid grid-cols-2 gap-3">
-
-          <!-- TARJETA 2: TEMÁTICA LIBRE -->
-          <article
-            id="slot-card-2"
-            data-slot="2"
-            class="shoji-card p-3 cursor-pointer flex flex-col justify-between"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-md bg-washi border border-shoji flex items-center justify-center font-serifEditorial text-[11px] font-bold text-sumi">二</span>
-                <h3 class="font-serifEditorial text-base font-bold text-sumi leading-none">Libre</h3>
+              <div style="text-align:right;">
+                <span class="jp-sub" style="font-size:28px; color:var(--sumi-soft); opacity:0.55;">茶室</span>
+                <div id="progressFraction" style="font-size:13px; font-weight:700; margin-top:4px;">0 / 3 fotos</div>
               </div>
-              <span id="slot-status-2" class="w-2 h-2 rounded-full bg-shoji"></span>
             </div>
+          </div>
 
-            <div id="slot-frame-2" class="relative w-full aspect-[4/5] rounded-xl bg-washi border border-shoji/90 overflow-hidden flex flex-col items-center justify-center text-center p-3">
-              <!-- Contenido dinámico -->
-            </div>
-          </article>
-
-          <!-- TARJETA 3: AUTORRETRATO -->
-          <article
-            id="slot-card-3"
-            data-slot="3"
-            class="shoji-card p-3 cursor-pointer flex flex-col justify-between"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-md bg-washi border border-shoji flex items-center justify-center font-serifEditorial text-[11px] font-bold text-sumi">三</span>
-                <h3 class="font-serifEditorial text-base font-bold text-sumi leading-none">Tú mismo</h3>
+          <!-- FOTO 1: TEMÁTICA -->
+          <div class="card photo-slot">
+            <div class="slot-header">
+              <div>
+                <div class="section-kicker">Fotografía 01 · Temática</div>
+                <strong id="slot1Subtitle" style="font-size:15px;">Reto del día</strong>
               </div>
-              <span id="slot-status-3" class="w-2 h-2 rounded-full bg-shoji"></span>
+              <span id="badge1" class="slot-badge">Pendiente</span>
+            </div>
+            <div id="frame1" class="photo-frame">
+              <span style="font-size:24px; margin-bottom:6px;">🎞️</span>
+              <span style="font-size:13px; color:var(--sumi-soft);">Captura la temática especial de hoy</span>
+            </div>
+            <div class="slot-actions">
+              <label class="btn btn-primary btn-sm">
+                📷 Cámara
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture(1, event)" />
+              </label>
+              <label class="btn btn-outline btn-sm">
+                🖼️ Carrete
+                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoCapture(1, event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- FOTO 2: LIBRE -->
+          <div class="card photo-slot">
+            <div class="slot-header">
+              <div>
+                <div class="section-kicker">Fotografía 02 · Mirada Libre</div>
+                <strong style="font-size:15px;">Cualquier momento de tu día</strong>
+              </div>
+              <span id="badge2" class="slot-badge">Pendiente</span>
+            </div>
+            <div id="frame2" class="photo-frame">
+              <span style="font-size:24px; margin-bottom:6px;">☕</span>
+              <span style="font-size:13px; color:var(--sumi-soft);">Una taza, una sombra, una calle o detalle</span>
+            </div>
+            <div class="slot-actions">
+              <label class="btn btn-primary btn-sm">
+                📷 Cámara
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture(2, event)" />
+              </label>
+              <label class="btn btn-outline btn-sm">
+                🖼️ Carrete
+                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoCapture(2, event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- FOTO 3: DE UNO MISMO -->
+          <div class="card photo-slot">
+            <div class="slot-header">
+              <div>
+                <div class="section-kicker">Fotografía 03 · Autorretrato</div>
+                <strong style="font-size:15px;">Selfi, espejo o tomada por alguien</strong>
+              </div>
+              <span id="badge3" class="slot-badge">Pendiente</span>
+            </div>
+            <div id="frame3" class="photo-frame">
+              <span style="font-size:24px; margin-bottom:6px;">🪞</span>
+              <span style="font-size:13px; color:var(--sumi-soft);">Tu presencia en el día de hoy</span>
+            </div>
+            <div class="slot-actions">
+              <label class="btn btn-primary btn-sm">
+                🤳 Selfi / Cámara
+                <input type="file" accept="image/*" capture="user" class="hidden" onchange="handlePhotoCapture(3, event)" />
+              </label>
+              <label class="btn btn-outline btn-sm">
+                🖼️ Carrete
+                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoCapture(3, event)" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA 2: CALENDARIO KOYOMI -->
+        <section id="viewCalendar" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <div class="cal-header">
+              <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)">‹</button>
+              <div style="text-align:center;">
+                <div class="section-kicker">Calendario Koyomi</div>
+                <strong id="calMonthLabel" class="serif-title" style="font-size:22px;">Mes</strong>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="changeMonth(1)">›</button>
             </div>
 
-            <div id="slot-frame-3" class="relative w-full aspect-[4/5] rounded-xl bg-washi border border-shoji/90 overflow-hidden flex flex-col items-center justify-center text-center p-3">
-              <!-- Contenido dinámico -->
+            <div class="cal-grid" style="margin-bottom:6px;">
+              <div class="cal-dow">L</div>
+              <div class="cal-dow">M</div>
+              <div class="cal-dow">M</div>
+              <div class="cal-dow">J</div>
+              <div class="cal-dow">V</div>
+              <div class="cal-dow">S</div>
+              <div class="cal-dow">D</div>
             </div>
-          </article>
+            <div id="calDaysGrid" class="cal-grid"></div>
 
-        </div>
-
-        <!-- Sello de Día Completado (Aparece al tener las 3 fotos) -->
-        <div id="completed-ritual-card" class="hidden rounded-2xl bg-matcha/10 border border-matcha/30 p-4 flex items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <p class="text-[11px] uppercase tracking-widest text-matcha font-semibold">Tríptico completado</p>
-            <h3 class="font-serifEditorial text-lg font-bold text-sumi">Tus tres miradas de hoy están a salvo</h3>
-            <p class="text-xs text-sumiMuted">Tu llamita sigue encendida. Vuelve mañana para una nueva temática.</p>
-          </div>
-          <div class="hanko-stamp w-12 h-12 rounded-full text-xs shrink-0 flex-col leading-tight">
-            <span>三つ</span>
-            <span class="text-[9px]">完了</span>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ====================================================================
-           VISTA 2: CALENDARIO KOYOMI (暦) Y ARCHIVO DE RECUERDOS
-           ==================================================================== -->
-      <section id="view-calendar" class="hidden space-y-4">
-
-        <!-- Resumen de Estadísticas -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="shoji-card p-3 text-center">
-            <span class="text-[10px] uppercase tracking-wider text-sumiMuted block">Racha</span>
-            <span id="stat-streak" class="font-serifEditorial text-2xl font-bold text-terracotta">0</span>
-            <span class="text-[10px] text-sumiMuted block">días</span>
-          </div>
-          <div class="shoji-card p-3 text-center">
-            <span class="text-[10px] uppercase tracking-wider text-sumiMuted block">Completos</span>
-            <span id="stat-completed" class="font-serifEditorial text-2xl font-bold text-matcha">0</span>
-            <span class="text-[10px] text-sumiMuted block">trípticos</span>
-          </div>
-          <div class="shoji-card p-3 text-center">
-            <span class="text-[10px] uppercase tracking-wider text-sumiMuted block">Saltos</span>
-            <span id="stat-rescued" class="font-serifEditorial text-2xl font-bold text-amberFlame">0</span>
-            <span class="text-[10px] text-sumiMuted block">rescates</span>
-          </div>
-        </div>
-
-        <!-- Tarjeta del Calendario Mensual -->
-        <div class="shoji-card p-4">
-          <div class="flex items-center justify-between mb-4">
-            <button
-              id="cal-prev-btn"
-              type="button"
-              aria-label="Mes anterior"
-              class="touch-target rounded-xl bg-washi border border-shoji flex items-center justify-center text-sumi active:scale-95"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            <div class="text-center">
-              <h2 id="cal-month-title" class="font-serifEditorial text-xl font-bold text-sumi capitalize">Noviembre 2026</h2>
-              <p id="cal-jp-subtitle" class="font-jp text-[11px] text-cedar tracking-widest">暦 · Koyomi</p>
+            <div style="display:flex; gap:14px; justify-content:center; margin-top:14px; font-size:11px; color:var(--sumi-soft);">
+              <span>🟢 3 fotos completas</span>
+              <span>🔥 Salvado saltando</span>
             </div>
-
-            <button
-              id="cal-next-btn"
-              type="button"
-              aria-label="Mes siguiente"
-              class="touch-target rounded-xl bg-washi border border-shoji flex items-center justify-center text-sumi active:scale-95"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
           </div>
 
-          <!-- Días de la semana -->
-          <div class="grid grid-cols-7 gap-1 text-center mb-2">
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">L</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">M</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">X</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">J</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">V</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">S</span>
-            <span class="text-[10px] font-semibold uppercase text-sumiMuted">D</span>
+          <div id="dayDetailCard" class="card hidden">
+            <div class="section-kicker" id="detailDateTitle">Detalle del día</div>
+            <p id="detailThemeText" style="margin:2px 0 10px; font-size:13px; color:var(--sumi-soft);"></p>
+            <div id="detailPhotosGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;"></div>
           </div>
+        </section>
 
-          <!-- Cuadrícula de días -->
-          <div id="cal-grid" class="grid grid-cols-7 gap-1.5">
-            <!-- Días generados dinámicamente -->
-          </div>
-
-          <!-- Leyenda minimalista -->
-          <div class="mt-4 pt-3 border-t border-shoji flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-sumiMuted">
-            <span class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-matcha inline-block"></span>
-              3 fotos
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-amberFlame inline-block"></span>
-              Salvado con salto
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full border border-dashed border-terracotta inline-block"></span>
-              Rescatable
-            </span>
-          </div>
-        </div>
-
-        <!-- Visor del Día Seleccionado en el Calendario -->
-        <div id="cal-day-detail" class="shoji-card p-4 space-y-3">
-          <!-- Contenido dinámico al tocar cualquier día -->
-        </div>
-
-      </section>
-
-      <!-- ====================================================================
-           VISTA 3: AJUSTES, FILOSOFÍA Y HERRAMIENTAS DE SIMULACIÓN
-           ==================================================================== -->
-      <section id="view-settings" class="hidden space-y-4">
-
-        <!-- Tarjeta de Filosofía Kissaten -->
-        <div class="shoji-card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-[0.16em] text-cedar font-semibold">Sobre Mitsu</span>
-            <span class="font-jp text-xs text-sumiMuted">三つの瞬間</span>
-          </div>
-          <h2 class="font-serifEditorial text-xl font-bold text-sumi">La pausa diaria en tres encuadres</h2>
-          <p class="text-xs text-sumiMuted leading-relaxed">
-            Inspirada en la quietud de las cafeterías tradicionales japonesas (<em>kissaten</em>), Mitsu te invita a detenerte cada día para capturar tres instantes:
-          </p>
-          <ul class="space-y-1.5 text-xs text-sumi pt-1">
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md bg-washi border border-shoji flex items-center justify-center font-serifEditorial font-bold text-[11px]">一</span>
-              <span><strong>Una temática aleatoria</strong> que afina tu mirada.</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md bg-washi border border-shoji flex items-center justify-center font-serifEditorial font-bold text-[11px]">二</span>
-              <span><strong>Una captura libre</strong> de tu entorno cotidiano.</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md bg-washi border border-shoji flex items-center justify-center font-serifEditorial font-bold text-[11px]">三</span>
-              <span><strong>Un autorretrato</strong> (selfie, espejo o retrato) como testigo de tu presencia.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Panel de Simulación y Pruebas -->
-        <div class="shoji-card p-4 space-y-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Laboratorio de pruebas</span>
-            <h3 class="font-serifEditorial text-lg font-bold text-sumi">Simulación de funciones</h3>
-            <p class="text-xs text-sumiMuted mt-0.5">
-              Prueba al instante el cambio de temáticas aleatorias, el historial del calendario y el rescate de racha saltando.
+        <!-- PESTAÑA 3: NOTIFICACIONES DIARIAS -->
+        <section id="viewNotify" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card card-hinoki">
+            <div class="section-kicker">Recordatorios en iPhone 15</div>
+            <h2 class="serif-title" style="margin:2px 0 6px; font-size:24px;">Notificaciones del día</h2>
+            <p style="margin:0; font-size:13px; color:var(--sumi-soft); line-height:1.45;">
+              Configura a qué horas quieres recibir avisos para tomar tus 3 fotografías y no perder tu racha.
             </p>
           </div>
 
-          <div class="space-y-2.5 pt-1">
-            <button
-              id="demo-missed-yesterday-btn"
-              type="button"
-              class="w-full touch-target rounded-xl bg-washi border border-terracotta/50 px-4 py-3 text-left flex items-center justify-between active:scale-[0.99] transition-transform"
-            >
-              <div>
-                <span class="text-xs font-semibold text-terracotta block">Simular día perdido ayer</span>
-                <span class="text-[11px] text-sumiMuted">Apaga la llamita y activa el rescate con foto saltando</span>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C85A32" stroke-width="1.8" stroke-linecap="round">
-                <path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6.5" />
-                <line x1="4" y1="4" x2="20" y2="20" />
-              </svg>
-            </button>
-
-            <button
-              id="demo-reroll-theme-btn"
-              type="button"
-              class="w-full touch-target rounded-xl bg-washi border border-shoji px-4 py-3 text-left flex items-center justify-between active:scale-[0.99] transition-transform"
-            >
-              <div>
-                <span class="text-xs font-semibold text-sumi block">Cambiar temática aleatoria de hoy</span>
-                <span class="text-[11px] text-sumiMuted">Prueba las 6 temáticas y los 12 colores aleatorios</span>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10" />
-                <polyline points="1 20 1 14 7 14" />
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-              </svg>
-            </button>
-
-            <button
-              id="demo-seed-history-btn"
-              type="button"
-              class="w-full touch-target rounded-xl bg-washi border border-shoji px-4 py-3 text-left flex items-center justify-between active:scale-[0.99] transition-transform"
-            >
-              <div>
-                <span class="text-xs font-semibold text-sumi block">Cargar historial de ejemplo</span>
-                <span class="text-[11px] text-sumiMuted">Crea 4 días previos completados con estética japonesa</span>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F7453" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="3" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </button>
-
-            <button
-              id="demo-reset-btn"
-              type="button"
-              class="w-full touch-target rounded-xl bg-washi/60 border border-shoji px-4 py-3 text-left flex items-center justify-between active:scale-[0.99] transition-transform"
-            >
-              <div>
-                <span class="text-xs font-semibold text-sumiMuted block">Reiniciar datos de prueba</span>
-                <span class="text-[11px] text-sumiLight">Vuelve al estado inicial limpio</span>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9186" stroke-width="1.8" stroke-linecap="round">
-                <polyline points="3 6 5 6 21 6" />
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- ======================================================================
-         BARRA DE NAVEGACIÓN INFERIOR FIJA ESTILO iOS (FROSTED GLASS)
-         ====================================================================== -->
-    <nav class="ios-tab-bar shrink-0 px-6 pt-2 flex items-center justify-around z-20">
-      <button
-        type="button"
-        data-tab="today"
-        class="nav-tab touch-target flex flex-col items-center justify-center gap-1 px-4 py-1 text-sumi transition-colors"
-      >
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="3" />
-          <circle cx="12" cy="12" r="3.2" />
-        </svg>
-        <span class="text-[11px] font-semibold tracking-wide">Hoy</span>
-      </button>
-
-      <button
-        type="button"
-        data-tab="calendar"
-        class="nav-tab touch-target flex flex-col items-center justify-center gap-1 px-4 py-1 text-sumiMuted transition-colors"
-      >
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="3" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span class="text-[11px] font-medium tracking-wide">Calendario</span>
-      </button>
-
-      <button
-        type="button"
-        data-tab="settings"
-        class="nav-tab touch-target flex flex-col items-center justify-center gap-1 px-4 py-1 text-sumiMuted transition-colors"
-      >
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <circle cx="9" cy="7" r="2" fill="#F6F3EC" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-          <circle cx="15" cy="17" r="2" fill="#F6F3EC" />
-        </svg>
-        <span class="text-[11px] font-medium tracking-wide">Ajustes</span>
-      </button>
-    </nav>
-
-    <!-- ======================================================================
-         MODAL DE CAPTURA DE FOTOGRAFÍA (CÁMARA EN VIVO + NATIVA iOS)
-         ====================================================================== -->
-    <div id="capture-modal" class="hidden absolute inset-0 z-40 flex flex-col justify-end sheet-backdrop">
-      <div class="sheet-panel bg-washi rounded-t-3xl border-t border-shoji px-5 pt-4 pb-6 flex flex-col max-h-[94%] shadow-2xl" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
-
-        <!-- Indicador superior de hoja iOS -->
-        <div class="w-10 h-1 rounded-full bg-shoji mx-auto mb-3"></div>
-
-        <!-- Cabecera del Modal -->
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div>
-            <span id="capture-badge" class="text-[10px] uppercase tracking-widest text-cedar font-semibold block">Fotografía 1 · Temática</span>
-            <h3 id="capture-title" class="font-serifEditorial text-xl font-bold text-sumi leading-tight">Color: rojo</h3>
-            <p id="capture-subtitle" class="text-xs text-sumiMuted mt-0.5">Encuadra un detalle que capture este color.</p>
-          </div>
-          <button
-            id="close-capture-btn"
-            type="button"
-            aria-label="Cerrar cámara"
-            class="touch-target rounded-full bg-hinoki border border-shoji flex items-center justify-center text-sumi active:scale-95"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Visor de Cámara en Vivo con Cuadrícula Arquitectónica Shoji -->
-        <div class="relative w-full aspect-[4/5] max-h-[52dvh] rounded-2xl bg-sumi overflow-hidden border border-shoji flex items-center justify-center">
-          <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
-
-          <!-- Cuadrícula compositiva de tercios -->
-          <div id="camera-grid-overlay" class="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
-            <div class="border-r border-b border-washi/20"></div>
-            <div class="border-r border-b border-washi/20"></div>
-            <div class="border-b border-washi/20"></div>
-            <div class="border-r border-b border-washi/20"></div>
-            <div class="border-r border-b border-washi/20"></div>
-            <div class="border-b border-washi/20"></div>
-            <div class="border-r border-washi/20"></div>
-            <div class="border-r border-washi/20"></div>
-            <div></div>
-          </div>
-
-          <!-- Guía visual para Foto Saltando -->
-          <div id="jump-guide-overlay" class="hidden pointer-events-none absolute inset-x-4 bottom-3 rounded-xl bg-sumi/75 backdrop-blur-xs px-3 py-2 text-center border border-washi/20">
-            <p class="text-[11px] text-washi font-medium">
-              Activa el temporizador de 3s o pide a alguien que te capture en el aire.
-            </p>
-          </div>
-
-          <!-- Contador de temporizador en pantalla -->
-          <div id="timer-countdown-overlay" class="hidden pointer-events-none absolute inset-0 bg-sumi/40 flex items-center justify-center">
-            <span id="timer-countdown-number" class="font-serifEditorial text-7xl font-bold text-washi">3</span>
-          </div>
-
-          <!-- Flash de obturador -->
-          <div id="shutter-flash-overlay" class="hidden pointer-events-none absolute inset-0 bg-washi"></div>
-
-          <!-- Mensaje de respaldo si la cámara web no está disponible -->
-          <div id="camera-fallback-msg" class="hidden absolute inset-0 bg-sumi/95 p-6 flex flex-col items-center justify-center text-center">
-            <div class="w-12 h-12 rounded-2xl bg-washi/10 flex items-center justify-center mb-3 text-washi">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
+          <div class="card">
+            <div class="section-kicker">Horarios diarios</div>
+            <div class="time-row">
+              <span>🌅 Recordatorio mañana</span>
+              <input type="time" id="notifyTime1" value="10:00" onchange="saveNotifyTimes()" />
             </div>
-            <p class="text-sm font-medium text-washi">Cámara en vivo en pausa o sin permiso</p>
-            <p class="text-xs text-washi/70 mt-1 max-w-[240px]">
-              Usa los botones inferiores para abrir la cámara nativa de tu iPhone o elegir una foto del carrete.
+            <div class="time-row">
+              <span>☀️ Recordatorio tarde</span>
+              <input type="time" id="notifyTime2" value="15:30" onchange="saveNotifyTimes()" />
+            </div>
+            <div class="time-row">
+              <span>🌙 Último aviso racha</span>
+              <input type="time" id="notifyTime3" value="20:30" onchange="saveNotifyTimes()" />
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+              <button class="btn btn-matcha" onclick="requestIosNotifications()">
+                🔔 Activar notificaciones en este iPhone
+              </button>
+              <button class="btn btn-outline" onclick="sendTestNotification()">
+                ✨ Probar notificación ahora
+              </button>
+              <button class="btn btn-primary" onclick="downloadIosCalendarAlarms()">
+                📅 Añadir alarma diaria garantizada a iOS
+              </button>
+            </div>
+            <p style="margin:10px 0 0; font-size:11px; color:var(--sumi-soft); line-height:1.45;">
+              <b>Tip para iPhone 15 / 15 Pro Max:</b> Pulsa <i>Compartir → Añadir a pantalla de inicio</i> en Safari para recibir banners nativos, o descarga el recordatorio diario de Calendario iOS para que suene incluso con la app cerrada.
+            </p>
+          </div>
+        </section>
+
+        <!-- PESTAÑA 4: NUBE GOOGLE ONE Y CUENTA -->
+        <section id="viewCloud" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card card-hinoki">
+            <div class="section-kicker">Almacenamiento Google One (400 GB)</div>
+            <h2 class="serif-title" style="margin:2px 0 6px; font-size:24px;">Estado de la Nube</h2>
+            <p id="cloudStatusText" style="margin:0; font-size:13px; color:var(--sumi); line-height:1.45;">
+              Conectado a Google Drive.
             </p>
           </div>
 
-          <!-- Controles flotantes sobre el visor (Temporizador 3s + Voltear cámara) -->
-          <div id="live-camera-controls" class="absolute bottom-3 inset-x-3 flex items-center justify-between">
-            <button
-              id="timer-toggle-btn"
-              type="button"
-              class="touch-target px-3 py-1.5 rounded-full bg-sumi/70 backdrop-blur-md border border-washi/25 text-washi text-xs font-medium flex items-center gap-1.5 active:scale-95"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="13" r="8" />
-                <path d="M12 9v4l2 2" />
-                <path d="M9 2h6" />
-              </svg>
-              <span id="timer-btn-label">3s: Off</span>
-            </button>
-
-            <!-- Botón Obturador Principal -->
-            <button
-              id="shutter-btn"
-              type="button"
-              aria-label="Tomar fotografía"
-              class="w-16 h-16 rounded-full bg-washi p-1 shadow-lg active:scale-90 transition-transform flex items-center justify-center"
-            >
-              <span class="w-full h-full rounded-full border-2 border-sumi bg-washi block"></span>
-            </button>
-
-            <button
-              id="switch-camera-btn"
-              type="button"
-              aria-label="Cambiar cámara frontal o trasera"
-              class="touch-target w-11 h-11 rounded-full bg-sumi/70 backdrop-blur-md border border-washi/25 text-washi flex items-center justify-center active:scale-95"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4" />
-                <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
-              </svg>
-            </button>
+          <div class="card">
+            <div class="field">
+              <label>URL de Google Apps Script</label>
+              <input type="url" id="cloudUrlSettings" onchange="saveCloudUrl(this.value)" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-matcha" onclick="syncUserToCloud(true)">
+                ☁️ Sincronizar ahora con Google Drive
+              </button>
+              <button class="btn btn-outline" onclick="simulateMissedYesterday()">
+                🧪 Simular día perdido ayer (Probar rescate)
+              </button>
+              <button class="btn btn-hanko" onclick="logoutUser()">
+                Cerrar sesión
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
+      </main>
 
-        <!-- Opciones Nativas iOS (Cámara nativa + Carrete) -->
-        <div class="grid grid-cols-2 gap-2.5 mt-3">
-          <label class="touch-target rounded-xl bg-sumi text-washi text-xs font-medium px-3 py-3 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-transform">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            <span>Cámara nativa</span>
-            <input id="native-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
-          </label>
-
-          <label class="touch-target rounded-xl bg-hinoki border border-shoji text-sumi text-xs font-medium px-3 py-3 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-transform">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <rect x="3" y="3" width="18" height="18" rx="3" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-            <span>Subir del carrete</span>
-            <input id="gallery-file-input" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         VISOR DE FOTOGRAFÍA EN PANTALLA COMPLETA (LIGHTBOX)
-         ====================================================================== -->
-    <div id="lightbox-modal" class="hidden absolute inset-0 z-50 bg-sumi/95 backdrop-blur-md flex flex-col justify-between p-5" style="padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom));">
-      <div class="flex items-center justify-between text-washi">
-        <div>
-          <span id="lightbox-subtitle" class="text-[11px] uppercase tracking-widest text-cedar block">Temática del día</span>
-          <h3 id="lightbox-title" class="font-serifEditorial text-xl font-bold">Color: rojo</h3>
-        </div>
-        <button
-          id="close-lightbox-btn"
-          type="button"
-          class="touch-target rounded-full bg-washi/10 border border-washi/20 text-washi flex items-center justify-center active:scale-95"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+      <!-- BARRA INFERIOR -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" id="navToday" onclick="switchTab('Today')">
+          <span class="nav-icon">📷</span>
+          <span>Hoy</span>
         </button>
-      </div>
-
-      <div class="my-auto py-4 flex items-center justify-center">
-        <div class="p-2.5 bg-washi rounded-2xl shadow-2xl max-w-full">
-          <img id="lightbox-img" src="" alt="Fotografía capturada" class="max-h-[60dvh] w-auto rounded-xl object-contain mx-auto" />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <span id="lightbox-time" class="text-xs text-washi/75">Capturada a las 14:20</span>
-        <button
-          id="lightbox-retake-btn"
-          type="button"
-          class="touch-target px-4 py-2.5 rounded-xl bg-washi text-sumi text-xs font-semibold active:scale-95"
-        >
-          Reemplazar foto
+        <button class="nav-item" id="navCalendar" onclick="switchTab('Calendar')">
+          <span class="nav-icon">🗓️</span>
+          <span>Calendario</span>
         </button>
-      </div>
+        <button class="nav-item" id="navNotify" onclick="switchTab('Notify')">
+          <span class="nav-icon">🔔</span>
+          <span>Avisos</span>
+        </button>
+        <button class="nav-item" id="navCloud" onclick="switchTab('Cloud')">
+          <span class="nav-icon">☁️</span>
+          <span>Nube</span>
+        </button>
+      </nav>
     </div>
-
-    <!-- ======================================================================
-         NOTIFICACIÓN FLOTANTE ESTILO WASHI (TOAST)
-         ====================================================================== -->
-    <div
-      id="toast"
-      class="pointer-events-none opacity-0 transition-all duration-300 absolute left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-sumi text-washi text-xs font-medium shadow-lg border border-washi/15 flex items-center gap-2 whitespace-nowrap"
-      style="top: max(68px, calc(env(safe-area-inset-top) + 54px));"
-    >
-      <span id="toast-dot" class="w-2 h-2 rounded-full bg-amberFlame"></span>
-      <span id="toast-msg">Fotografía guardada</span>
-    </div>
-
   </div>
 
-  <!-- ========================================================================
-       LÓGICA DE APLICACIÓN MITSU (IndexedDB + Cámara + Rachas + Calendario)
-       ======================================================================== -->
   <script>
-    (function () {
-      'use strict';
+    // Tu URL de Google Apps Script ya integrada por defecto
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbxM9nDgUsjvEXUfBurD1_DMkujBdIYTD9q8i5sTl3lFb840995SGu9KytE2kexRwJzQFw/exec';
 
-      /* ----------------------------------------------------------------------
-         1. CONSTANTES DE TEMÁTICAS Y PIGMENTOS NATURALES JAPONESES
-         ---------------------------------------------------------------------- */
-      const DAILY_THEMES = [
-        { id: 'color', label: 'Color', hint: 'Busca un objeto, textura o luz donde este color sea protagonista.' },
-        { id: 'window_door', label: 'Ventana o puerta', hint: 'Enmarca un umbral, un marco de madera o la luz entrando por una ventana.' },
-        { id: 'animal', label: 'Animal', hint: 'Captura la quietud o el movimiento de un animal en tu camino.' },
-        { id: 'tree', label: 'Árbol', hint: 'Observa las ramas, la corteza o la sombra proyectada de un árbol.' },
-        { id: 'flowers', label: 'Flores', hint: 'Detente ante una flor silvestre, un arreglo floral o pétalos caídos.' },
-        { id: 'car', label: 'Automóvil', hint: 'Retrata las líneas, reflejos o el paso de un automóvil.' },
-      ];
+    const BASE_THEMES = [
+      'Color',
+      'Ventana o puerta',
+      'Animal',
+      'Árbol',
+      'Flores',
+      'Automóvil'
+    ];
 
-      // Lista exacta de 12 colores solicitada con tonos de pigmento natural
-      const COLOR_OPTIONS = [
-        { name: 'rojo', hex: '#B83B2B', border: false },
-        { name: 'verde', hex: '#5F7453', border: false },
-        { name: 'rosa', hex: '#D98A9C', border: false },
-        { name: 'amarillo', hex: '#D9A738', border: false },
-        { name: 'naranja', hex: '#D46A2E', border: false },
-        { name: 'negro', hex: '#22201E', border: false },
-        { name: 'café', hex: '#6E4730', border: false },
-        { name: 'azul', hex: '#365B7D', border: false },
-        { name: 'violeta', hex: '#7A5796', border: false },
-        { name: 'morado', hex: '#5A396E', border: false },
-        { name: 'blanco', hex: '#FAF8F4', border: true },
-        { name: 'gris', hex: '#87837D', border: false },
-      ];
+    const COLOR_LIST = [
+      { name: 'rojo', hex: '#C93B2B' },
+      { name: 'verde', hex: '#4C7A47' },
+      { name: 'rosa', hex: '#E38FA3' },
+      { name: 'amarillo', hex: '#E5B83B' },
+      { name: 'naranja', hex: '#DF732B' },
+      { name: 'negro', hex: '#23201E' },
+      { name: 'café', hex: '#6F4E37' },
+      { name: 'azul', hex: '#346699' },
+      { name: 'violeta', hex: '#7C4DFF' },
+      { name: 'morado', hex: '#6A2C70' },
+      { name: 'blanco', hex: '#FAF9F5' },
+      { name: 'gris', hex: '#8A8D8F' }
+    ];
 
-      const MONTHS_ES = [
-        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
-      ];
+    let authMode = 'login';
+    let currentUser = null;
+    let calCursor = new Date();
+    let lastNotifiedMinute = '';
 
-      const MONTHS_JP = [
-        '睦月 · Mutsuki', '如月 · Kisaragi', '弥生 · Yayoi', '卯月 · Uzuki',
-        '皐月 · Satsuki', '水無月 · Minazuki', '文月 · Fumizuki', '葉月 · Hazuki',
-        '長月 · Nagatsuki', '神無月 · Kannazuki', '霜月 · Shimotsuki', '師走 · Shiwasu',
-      ];
+    function getCloudUrl() {
+      const saved = localStorage.getItem('mitsu_cloud_url');
+      return saved && saved.trim() ? saved.trim() : DEFAULT_CLOUD_URL;
+    }
 
-      const STORAGE_KEY = 'mitsu_app_state_v1';
-      const DB_NAME = 'MitsuPhotoArchiveDB';
-      const DB_STORE = 'photos';
+    function saveCloudUrl(val) {
+      const clean = (val || '').trim() || DEFAULT_CLOUD_URL;
+      localStorage.setItem('mitsu_cloud_url', clean);
+      const a = document.getElementById('cloudUrlInput');
+      const b = document.getElementById('cloudUrlSettings');
+      if (a) a.value = clean;
+      if (b) b.value = clean;
+      updateCloudStatusUI();
+      showToast('URL de Google Drive guardada');
+    }
 
-      /* ----------------------------------------------------------------------
-         2. UTILIDADES DE FECHA LOCAL (SIN DESFASES UTC)
-         ---------------------------------------------------------------------- */
-      function getLocalDateKey(date = new Date()) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
 
-      function parseLocalDateKey(key) {
-        const [y, m, d] = key.split('-').map(Number);
-        return new Date(y, m - 1, d);
-      }
+    async function sha256(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
-      function addDaysToKey(key, deltaDays) {
-        const dt = parseLocalDateKey(key);
-        dt.setDate(dt.getDate() + deltaDays);
-        return getLocalDateKey(dt);
-      }
+    function dateKeyFromDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
-      function formatDisplayDate(key) {
-        const dt = parseLocalDateKey(key);
-        const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-        return `${days[dt.getDay()]}, ${dt.getDate()} de ${MONTHS_ES[dt.getMonth()].toLowerCase()}`;
-      }
+    function getTodayKey() {
+      return dateKeyFromDate(new Date());
+    }
 
-      function formatTime(timestamp) {
-        const dt = new Date(timestamp);
-        return dt.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-      }
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return dateKeyFromDate(d);
+    }
 
-      /* ----------------------------------------------------------------------
-         3. ALMACENAMIENTO DE IMÁGENES EN INDEXEDDB + RESPALDO EN MEMORIA
-         ---------------------------------------------------------------------- */
-      const memoryPhotoCache = new Map();
-      let dbInstance = null;
-
-      function openPhotoDB() {
-        return new Promise((resolve) => {
-          if (!('indexedDB' in window)) {
-            resolve(null);
-            return;
-          }
-          try {
-            const req = indexedDB.open(DB_NAME, 1);
-            req.onupgradeneeded = (e) => {
-              const db = e.target.result;
-              if (!db.objectStoreNames.contains(DB_STORE)) {
-                db.createObjectStore(DB_STORE);
-              }
-            };
-            req.onsuccess = (e) => {
-              dbInstance = e.target.result;
-              resolve(dbInstance);
-            };
-            req.onerror = () => resolve(null);
-          } catch (err) {
-            resolve(null);
-          }
-        });
-      }
-
-      async function savePhotoData(photoId, dataUrl) {
-        memoryPhotoCache.set(photoId, dataUrl);
-        const db = dbInstance || (await openPhotoDB());
-        if (!db) return;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(DB_STORE, 'readwrite');
-            tx.objectStore(DB_STORE).put(dataUrl, photoId);
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => resolve();
-          } catch (err) {
-            resolve();
-          }
-        });
-      }
-
-      async function getPhotoData(photoId) {
-        if (!photoId) return null;
-        if (memoryPhotoCache.has(photoId)) return memoryPhotoCache.get(photoId);
-        const db = dbInstance || (await openPhotoDB());
-        if (!db) return null;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(DB_STORE, 'readonly');
-            const req = tx.objectStore(DB_STORE).get(photoId);
-            req.onsuccess = () => {
-              if (req.result) memoryPhotoCache.set(photoId, req.result);
-              resolve(req.result || null);
-            };
-            req.onerror = () => resolve(null);
-          } catch (err) {
-            resolve(null);
-          }
-        });
-      }
-
-      async function clearAllPhotosDB() {
-        memoryPhotoCache.clear();
-        const db = dbInstance || (await openPhotoDB());
-        if (!db) return;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(DB_STORE, 'readwrite');
-            tx.objectStore(DB_STORE).clear();
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => resolve();
-          } catch (err) {
-            resolve();
-          }
-        });
-      }
-
-      /* ----------------------------------------------------------------------
-         4. ESTADO GLOBAL DE LA APLICACIÓN Y GENERACIÓN DE TEMÁTICAS
-         ---------------------------------------------------------------------- */
-      let appState = {
-        days: {}, // { 'YYYY-MM-DD': { theme, photos: { 1, 2, 3 }, rescuedWithJump, jumpPhoto, missedSimulated } }
-      };
-
-      let uiState = {
-        activeTab: 'today',
-        calendarMonth: new Date().getMonth(),
-        calendarYear: new Date().getFullYear(),
-        selectedCalendarDate: getLocalDateKey(),
-        captureTarget: null, // { dateKey, slot: 1|2|3|'jump' }
-        facingMode: 'environment',
-        timerEnabled: false,
-        timerRunning: false,
-        mediaStream: null,
-        lightboxTarget: null, // { dateKey, slot, title, subtitle, timestamp, dataUrl }
-      };
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed.days === 'object') {
-              appState = parsed;
-            }
-          }
-        } catch (err) {
-          console.warn('No se pudo leer localStorage:', err);
+    function getOrCreateDailyTheme(dateKey) {
+      if (!currentUser.days) currentUser.days = {};
+      if (!currentUser.days[dateKey]) {
+        const theme = BASE_THEMES[Math.floor(Math.random() * BASE_THEMES.length)];
+        let colorObj = null;
+        if (theme === 'Color') {
+          colorObj = COLOR_LIST[Math.floor(Math.random() * COLOR_LIST.length)];
         }
-      }
-
-      function persistState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        } catch (err) {
-          console.warn('No se pudo guardar localStorage:', err);
-        }
-      }
-
-      // Selecciona aleatoriamente una de las 6 temáticas (y si es Color, uno de los 12 colores exactos)
-      function generateRandomTheme(excludeThemeKey = null) {
-        let candidate = null;
-        let attempts = 0;
-        while (attempts < 10) {
-          const themeObj = DAILY_THEMES[Math.floor(Math.random() * DAILY_THEMES.length)];
-          if (themeObj.id === 'color') {
-            const colorObj = COLOR_OPTIONS[Math.floor(Math.random() * COLOR_OPTIONS.length)];
-            candidate = {
-              id: 'color',
-              label: `Color: ${colorObj.name}`,
-              colorName: colorObj.name,
-              colorHex: colorObj.hex,
-              colorBorder: colorObj.border,
-              hint: `Encuentra el color ${colorObj.name} en tu entorno cotidiano.`,
-              key: `color:${colorObj.name}`,
-            };
-          } else {
-            candidate = {
-              id: themeObj.id,
-              label: themeObj.label,
-              hint: themeObj.hint,
-              key: themeObj.id,
-            };
-          }
-          if (!excludeThemeKey || candidate.key !== excludeThemeKey) break;
-          attempts++;
-        }
-        return candidate;
-      }
-
-      function ensureDayRecord(dateKey) {
-        if (!appState.days[dateKey]) {
-          appState.days[dateKey] = {
-            theme: generateRandomTheme(),
-            photos: {},
-            rescuedWithJump: false,
-            jumpPhoto: null,
-          };
-          persistState();
-        } else if (!appState.days[dateKey].theme) {
-          appState.days[dateKey].theme = generateRandomTheme();
-          persistState();
-        }
-        return appState.days[dateKey];
-      }
-
-      /* ----------------------------------------------------------------------
-         5. CÁLCULO DE RACHA ("LLAMITA") Y DETECCIÓN DE RESCATE CON SALTO
-         ---------------------------------------------------------------------- */
-      function isDayComplete(dayObj) {
-        if (!dayObj || !dayObj.photos) return false;
-        return Boolean(dayObj.photos[1] && dayObj.photos[2] && dayObj.photos[3]);
-      }
-
-      function isDayFulfilled(dayObj) {
-        if (!dayObj) return false;
-        return isDayComplete(dayObj) || Boolean(dayObj.rescuedWithJump);
-      }
-
-      function computeStreakStatus() {
-        const todayKey = getLocalDateKey();
-        const yesterdayKey = addDaysToKey(todayKey, -1);
-        const twoDaysAgoKey = addDaysToKey(todayKey, -2);
-
-        const todayRecord = appState.days[todayKey];
-        const yesterdayRecord = appState.days[yesterdayKey];
-        const twoDaysAgoRecord = appState.days[twoDaysAgoKey];
-
-        // Contar días consecutivos cumplidos hacia atrás desde un punto dado
-        function countConsecutiveBackwards(startKey) {
-          let count = 0;
-          let cursor = startKey;
-          while (isDayFulfilled(appState.days[cursor])) {
-            count++;
-            cursor = addDaysToKey(cursor, -1);
-          }
-          return count;
-        }
-
-        // Caso A: Hoy ya está cumplido (3 fotos o rescatado)
-        if (isDayFulfilled(todayRecord)) {
-          const streak = countConsecutiveBackwards(todayKey);
-          return {
-            status: 'active', // Llamita encendida
-            streak,
-            rescuableDateKey: null,
-          };
-        }
-
-        // Caso B: Hoy aún está en curso, y ayer SÍ se cumplió
-        if (isDayFulfilled(yesterdayRecord)) {
-          const streak = countConsecutiveBackwards(yesterdayKey);
-          return {
-            status: 'active', // Llamita encendida (tienes todo el día de hoy)
-            streak,
-            rescuableDateKey: null,
-          };
-        }
-
-        // Caso C: Ayer NO se cumplió, pero anteayer SÍ se cumplió (o fue simulado como perdido)
-        // La racha está en riesgo / apagada temporalmente y se puede salvar subiendo foto saltando de ayer
-        if (isDayFulfilled(twoDaysAgoRecord) || (yesterdayRecord && yesterdayRecord.missedSimulated)) {
-          const frozenStreak = Math.max(1, countConsecutiveBackwards(twoDaysAgoKey));
-          return {
-            status: 'rescuable', // Llamita apagada / en riesgo -> Botón "Salvar racha (Foto saltando)"
-            streak: frozenStreak,
-            rescuableDateKey: yesterdayKey,
-          };
-        }
-
-        // Caso D: Sin racha previa activa (nuevo usuario o más de 1 día perdido)
-        return {
-          status: 'inactive',
-          streak: 0,
-          rescuableDateKey: null,
+        currentUser.days[dateKey] = {
+          theme: theme,
+          color: colorObj,
+          photos: {},
+          completed: false,
+          rescued: false
         };
       }
+      return currentUser.days[dateKey];
+    }
 
-      /* ----------------------------------------------------------------------
-         6. SONIDO SUTIL DE OBTURADOR (WEB AUDIO API SIN ARCHIVOS EXTERNOS)
-         ---------------------------------------------------------------------- */
-      function playShutterSound() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(620, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.06);
-          gain.gain.setValueAtTime(0.16, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.065);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.07);
-        } catch (e) {
-          // Ignorar si el navegador restringe audio
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         7. COMPRESIÓN INTELIGENTE DE IMAGEN EN CANVAS
-         ---------------------------------------------------------------------- */
-      function compressImageSource(sourceElement, maxDimension = 1080, quality = 0.82) {
-        const srcW = sourceElement.videoWidth || sourceElement.naturalWidth || sourceElement.width;
-        const srcH = sourceElement.videoHeight || sourceElement.naturalHeight || sourceElement.height;
-        let targetW = srcW;
-        let targetH = srcH;
-
-        if (srcW > maxDimension || srcH > maxDimension) {
-          if (srcW >= srcH) {
-            targetW = maxDimension;
-            targetH = Math.round((srcH / srcW) * maxDimension);
-          } else {
-            targetH = maxDimension;
-            targetW = Math.round((srcW / srcH) * maxDimension);
-          }
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = targetW;
-        canvas.height = targetH;
-        const ctx = canvas.getContext('2d');
-
-        // Si es cámara frontal en vivo, corregir efecto espejo para una foto natural
-        if (sourceElement.tagName === 'VIDEO' && uiState.facingMode === 'user') {
-          ctx.translate(targetW, 0);
-          ctx.scale(-1, 1);
-        }
-
-        ctx.drawImage(sourceElement, 0, 0, targetW, targetH);
-        return canvas.toDataURL('image/jpeg', quality);
-      }
-
-      function readFileAndCompress(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              try {
-                const compressed = compressImageSource(img, 1080, 0.82);
-                resolve(compressed);
-              } catch (err) {
-                reject(err);
-              }
-            };
-            img.onerror = reject;
-            img.src = e.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      /* ----------------------------------------------------------------------
-         8. RENDERIZADO DE UI (LLAMITA, HOY, CALENDARIO KOYOMI)
-         ---------------------------------------------------------------------- */
-      function showToast(message, tone = 'amber') {
-        const toast = document.getElementById('toast');
-        const msgEl = document.getElementById('toast-msg');
-        const dotEl = document.getElementById('toast-dot');
-
-        msgEl.textContent = message;
-        dotEl.className = 'w-2 h-2 rounded-full ' + (
-          tone === 'matcha' ? 'bg-matcha' :
-          tone === 'terracotta' ? 'bg-terracotta' : 'bg-amberFlame'
-        );
-
-        toast.classList.remove('opacity-0', '-translate-y-1');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toast._timer);
-        toast._timer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', '-translate-y-1');
-        }, 2600);
-      }
-
-      function renderStreakHeader() {
-        const info = computeStreakStatus();
-        const flameContainer = document.getElementById('streak-flame-icon');
-        const countEl = document.getElementById('streak-count-text');
-        const pillBtn = document.getElementById('streak-pill-btn');
-        const rescueBanner = document.getElementById('rescue-banner');
-
-        if (info.status === 'active') {
-          flameContainer.innerHTML = `
-            <svg class="flame-active" width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2.5C12.8 6.2 9.2 8.4 9.2 12.1C9.2 13.8 10.4 15.1 12 15.1C13.6 15.1 14.8 13.8 14.8 12.1C14.8 11.2 14.4 10.4 13.9 9.7C16.4 10.8 18 13.2 18 15.9C18 19.3 15.3 21.8 12 21.8C8.7 21.8 6 19.3 6 15.9C6 11.5 9.6 7.9 12 2.5Z" fill="url(#mitsuFlameGrad)"/>
-              <defs>
-                <linearGradient id="mitsuFlameGrad" x1="12" y1="2.5" x2="12" y2="21.8" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#E07A3A"/>
-                  <stop offset="1" stop-color="#C85A32"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          `;
-          countEl.textContent = `${info.streak} ${info.streak === 1 ? 'día' : 'días'}`;
-          countEl.className = 'text-xs font-bold text-terracotta tabular-nums';
-          pillBtn.className = 'touch-target px-3 py-1.5 rounded-full bg-hinoki border border-amberFlame/40 flex items-center gap-1.5 active:scale-95 transition-transform';
-          rescueBanner.classList.add('hidden');
-        } else if (info.status === 'rescuable') {
-          flameContainer.innerHTML = `
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3C12.7 6.4 9.4 8.5 9.4 12C9.4 13.6 10.5 14.8 12 14.8C13.5 14.8 14.6 13.6 14.6 12C14.6 11.1 14.2 10.3 13.7 9.7C16.1 10.8 17.6 13.1 17.6 15.7C17.6 18.9 15.1 21.3 12 21.3C8.9 21.3 6.4 18.9 6.4 15.7C6.4 11.5 9.7 8.1 12 3Z" stroke="#9A9186" stroke-width="1.6" stroke-dasharray="2.5 2"/>
-            </svg>
-          `;
-          countEl.textContent = `${info.streak}d · En riesgo`;
-          countEl.className = 'text-xs font-semibold text-sumiMuted tabular-nums';
-          pillBtn.className = 'touch-target px-3 py-1.5 rounded-full bg-hinoki border border-terracotta/50 flex items-center gap-1.5 active:scale-95 transition-transform';
-          rescueBanner.classList.remove('hidden');
-        } else {
-          flameContainer.innerHTML = `
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3C12.7 6.4 9.4 8.5 9.4 12C9.4 13.6 10.5 14.8 12 14.8C13.5 14.8 14.6 13.6 14.6 12C14.6 11.1 14.2 10.3 13.7 9.7C16.1 10.8 17.6 13.1 17.6 15.7C17.6 18.9 15.1 21.3 12 21.3C8.9 21.3 6.4 18.9 6.4 15.7C6.4 11.5 9.7 8.1 12 3Z" stroke="#9A9186" stroke-width="1.6"/>
-            </svg>
-          `;
-          countEl.textContent = '0 días';
-          countEl.className = 'text-xs font-semibold text-sumiMuted tabular-nums';
-          pillBtn.className = 'touch-target px-3 py-1.5 rounded-full bg-hinoki border border-shoji flex items-center gap-1.5 active:scale-95 transition-transform';
-          rescueBanner.classList.add('hidden');
-        }
-      }
-
-      async function renderTodayView() {
-        const todayKey = getLocalDateKey();
-        document.getElementById('header-date-label').textContent = formatDisplayDate(todayKey);
-
-        const todayRecord = ensureDayRecord(todayKey);
-        const theme = todayRecord.theme;
-
-        // Actualizar título y muestra de pigmento de la Temática Especial
-        document.getElementById('daily-theme-title').textContent = theme.label;
-        const swatch = document.getElementById('daily-color-swatch');
-        if (theme.id === 'color' && theme.colorHex) {
-          swatch.style.backgroundColor = theme.colorHex;
-          swatch.style.borderColor = theme.colorBorder ? '#B89778' : 'rgba(37,34,30,0.2)';
-          swatch.classList.remove('hidden');
-        } else {
-          swatch.classList.add('hidden');
-        }
-
-        // Progreso diario (0/3 a 3/3)
-        const completedCount = [1, 2, 3].filter((s) => Boolean(todayRecord.photos[s])).length;
-        document.getElementById('progress-label').textContent = `${completedCount}/3`;
-        const dots = document.getElementById('progress-dots').children;
-        for (let i = 0; i < 3; i++) {
-          dots[i].className = `w-2.5 h-2.5 rounded-full transition-colors ${
-            i < completedCount ? 'bg-matcha' : 'bg-shoji'
-          }`;
-        }
-
-        // Tarjeta de ritual completado
-        const completedCard = document.getElementById('completed-ritual-card');
-        if (completedCount === 3) {
-          completedCard.classList.remove('hidden');
-        } else {
-          completedCard.classList.add('hidden');
-        }
-
-        // Renderizar cada uno de los 3 marcos del tríptico
-        await renderSlotFrame(todayKey, 1, todayRecord.photos[1], theme.hint);
-        await renderSlotFrame(todayKey, 2, todayRecord.photos[2], 'Cualquier escena, café o luz del día');
-        await renderSlotFrame(todayKey, 3, todayRecord.photos[3], 'Selfie, espejo o retrato tomado por alguien');
-      }
-
-      async function renderSlotFrame(dateKey, slot, photoMeta, emptyHint) {
-        const frameEl = document.getElementById(`slot-frame-${slot}`);
-        if (slot === 1) {
-          const badge = document.getElementById('slot-status-1');
-          if (photoMeta) {
-            badge.textContent = formatTime(photoMeta.timestamp);
-            badge.className = 'text-[11px] font-semibold text-matcha px-2.5 py-1 rounded-full bg-matcha/10 border border-matcha/30';
-          } else {
-            badge.textContent = 'Pendiente';
-            badge.className = 'text-[11px] font-medium text-sumiMuted px-2.5 py-1 rounded-full bg-washi border border-shoji';
-          }
-        } else {
-          const dot = document.getElementById(`slot-status-${slot}`);
-          dot.className = `w-2 h-2 rounded-full ${photoMeta ? 'bg-matcha' : 'bg-shoji'}`;
-        }
-
-        if (photoMeta) {
-          const dataUrl = await getPhotoData(photoMeta.photoId);
-          frameEl.innerHTML = `
-            <img src="${dataUrl || ''}" alt="Fotografía ${slot}" class="absolute inset-0 w-full h-full object-cover" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sumi/70 via-sumi/20 to-transparent p-2.5 flex items-end justify-between">
-              <span class="text-[10px] font-medium text-washi/95">${formatTime(photoMeta.timestamp)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-washi/90 text-sumi text-[10px] font-semibold">Ver</span>
-            </div>
-          `;
-        } else {
-          frameEl.innerHTML = `
-            <div class="w-10 h-10 rounded-full bg-hinoki border border-shoji flex items-center justify-center text-sumi mb-2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-            </div>
-            <p class="text-[11px] text-sumiMuted leading-snug max-w-[210px]">${emptyHint}</p>
-            <span class="mt-2 inline-block text-[10px] font-semibold uppercase tracking-wider text-cedar">Tocar para capturar</span>
-          `;
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         9. CALENDARIO KOYOMI Y DETALLE POR DÍA
-         ---------------------------------------------------------------------- */
-      function renderCalendarView() {
-        const streakInfo = computeStreakStatus();
-        const allKeys = Object.keys(appState.days);
-        const totalCompleted = allKeys.filter((k) => isDayComplete(appState.days[k])).length;
-        const totalRescued = allKeys.filter((k) => Boolean(appState.days[k].rescuedWithJump)).length;
-
-        document.getElementById('stat-streak').textContent = streakInfo.streak;
-        document.getElementById('stat-completed').textContent = totalCompleted;
-        document.getElementById('stat-rescued').textContent = totalRescued;
-
-        const year = uiState.calendarYear;
-        const month = uiState.calendarMonth;
-        document.getElementById('cal-month-title').textContent = `${MONTHS_ES[month]} ${year}`;
-        document.getElementById('cal-jp-subtitle').textContent = MONTHS_JP[month];
-
-        const firstDay = new Date(year, month, 1);
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        // Convertir domingo (0) a índice 6 para semana que inicia en Lunes
-        const startWeekday = (firstDay.getDay() + 6) % 7;
-
-        const gridEl = document.getElementById('cal-grid');
-        gridEl.innerHTML = '';
-
-        const todayKey = getLocalDateKey();
-
-        // Celdas vacías iniciales
-        for (let i = 0; i < startWeekday; i++) {
-          const emptyCell = document.createElement('div');
-          emptyCell.className = 'aspect-square';
-          gridEl.appendChild(emptyCell);
-        }
-
-        // Días del mes
-        for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-          const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-          const rec = appState.days[dateKey];
-          const complete = isDayComplete(rec);
-          const rescued = Boolean(rec && rec.rescuedWithJump);
-          const partialCount = rec && rec.photos ? [1, 2, 3].filter((s) => Boolean(rec.photos[s])).length : 0;
-          const isToday = dateKey === todayKey;
-          const isSelected = dateKey === uiState.selectedCalendarDate;
-          const isRescuable = streakInfo.rescuableDateKey === dateKey;
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.date = dateKey;
-
-          let bgClass = 'bg-washi/70 text-sumi border-shoji/80';
-          let markerHtml = '';
-
-          if (complete) {
-            bgClass = 'bg-matcha text-washi border-matcha font-semibold';
-            markerHtml = '<span class="text-[8px] leading-none opacity-90">済</span>';
-          } else if (rescued) {
-            bgClass = 'bg-amberFlame text-washi border-amberFlame font-semibold';
-            markerHtml = '<span class="text-[8px] leading-none opacity-95">跳</span>';
-          } else if (isRescuable) {
-            bgClass = 'bg-terracotta/10 text-terracotta border-dashed border-terracotta font-semibold';
-            markerHtml = '<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>';
-          } else if (partialCount > 0) {
-            bgClass = 'bg-hinoki text-sumi border-cedar';
-            markerHtml = `<span class="text-[8px] text-cedar font-bold">${partialCount}/3</span>`;
-          }
-
-          const ringClass = isSelected
-            ? 'ring-2 ring-sumi ring-offset-1 ring-offset-washi'
-            : isToday
-              ? 'ring-1 ring-cedar'
-              : '';
-
-          btn.className = `aspect-square rounded-xl border ${bgClass} ${ringClass} flex flex-col items-center justify-center gap-0.5 text-xs transition-transform active:scale-90`;
-          btn.innerHTML = `
-            <span class="leading-none tabular-nums">${dayNum}</span>
-            ${markerHtml}
-          `;
-
-          btn.addEventListener('click', () => {
-            uiState.selectedCalendarDate = dateKey;
-            renderCalendarView();
+    function persistSessionLocally() {
+      try {
+        const copy = JSON.parse(JSON.stringify(currentUser));
+        Object.values(copy.days || {}).forEach(day => {
+          Object.values(day.photos || {}).forEach(p => {
+            if (p && p.storedIn === 'google_drive' && p.url) {
+              delete p.preview;
+            }
           });
-
-          gridEl.appendChild(btn);
-        }
-
-        renderSelectedCalendarDayDetail();
-      }
-
-      async function renderSelectedCalendarDayDetail() {
-        const container = document.getElementById('cal-day-detail');
-        const dateKey = uiState.selectedCalendarDate;
-        const rec = appState.days[dateKey];
-        const streakInfo = computeStreakStatus();
-        const isRescuable = streakInfo.rescuableDateKey === dateKey;
-
-        const headerHtml = `
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] uppercase tracking-widest text-cedar font-semibold block">Archivo del día</span>
-              <h3 class="font-serifEditorial text-lg font-bold text-sumi">${formatDisplayDate(dateKey)}</h3>
-            </div>
-            ${
-              rec && rec.theme
-                ? `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-washi border border-shoji text-sumi">${rec.theme.label}</span>`
-                : ''
-            }
-          </div>
-        `;
-
-        if (!rec || (!isDayComplete(rec) && !rec.rescuedWithJump && Object.keys(rec.photos || {}).length === 0)) {
-          container.innerHTML = `
-            ${headerHtml}
-            <p class="text-xs text-sumiMuted py-2">No hay fotografías registradas en esta fecha.</p>
-            ${
-              isRescuable
-                ? `<button id="cal-rescue-action-btn" type="button" class="w-full touch-target rounded-xl bg-terracotta text-washi text-xs font-semibold py-3 px-4 flex items-center justify-center gap-2">
-                    <span>Salvar racha de este día (Foto saltando)</span>
-                  </button>`
-                : ''
-            }
-          `;
-          const rescueBtn = document.getElementById('cal-rescue-action-btn');
-          if (rescueBtn) {
-            rescueBtn.addEventListener('click', () => openCaptureModal(dateKey, 'jump'));
+          if (day.jumpPhoto && day.jumpPhoto.storedIn === 'google_drive' && day.jumpPhoto.url) {
+            delete day.jumpPhoto.preview;
           }
-          return;
-        }
+        });
+        localStorage.setItem('mitsu_active_session', JSON.stringify(copy));
+      } catch (e) {
+        console.warn('No se pudo guardar caché local:', e);
+      }
+    }
 
-        // Construir miniaturas del tríptico del día seleccionado
-        const slots = [
-          { num: 1, label: rec.theme ? rec.theme.label : 'Temática' },
-          { num: 2, label: 'Libre' },
-          { num: 3, label: 'Tú mismo' },
-        ];
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+      document.getElementById('nameField').classList.toggle('hidden', mode === 'login');
+      document.getElementById('authSubmitBtn').textContent =
+        mode === 'login' ? 'Entrar a la cafetería' : 'Registrarme en archivo de la nube';
+    }
 
-        const thumbsHtml = await Promise.all(
-          slots.map(async (s) => {
-            const p = rec.photos ? rec.photos[s.num] : null;
-            if (!p) {
-              return `
-                <div class="aspect-[4/5] rounded-xl bg-washi border border-shoji flex flex-col items-center justify-center p-2 text-center">
-                  <span class="text-[10px] text-sumiLight">Sin foto</span>
-                  <span class="text-[9px] text-sumiMuted mt-0.5">${s.label}</span>
-                </div>
-              `;
-            }
-            const url = await getPhotoData(p.photoId);
-            return `
-              <button type="button" data-cal-view-slot="${s.num}" class="group relative aspect-[4/5] rounded-xl bg-washi border border-shoji overflow-hidden text-left">
-                <img src="${url || ''}" alt="${s.label}" class="w-full h-full object-cover" />
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sumi/75 to-transparent p-1.5">
-                  <span class="text-[9px] text-washi font-medium block truncate">${s.label}</span>
-                </div>
-              </button>
-            `;
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const username = document.getElementById('authUser').value.trim().toLowerCase();
+      const password = document.getElementById('authPass').value;
+      const passwordHash = await sha256(password);
+      const cloudUrl = getCloudUrl();
+
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Conectando con Google Drive...';
+
+      try {
+        const res = await fetch(cloudUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: authMode,
+            name: name,
+            username: username,
+            passwordHash: passwordHash
           })
-        );
-
-        let jumpHtml = '';
-        if (rec.rescuedWithJump && rec.jumpPhoto) {
-          const jumpUrl = await getPhotoData(rec.jumpPhoto.photoId);
-          jumpHtml = `
-            <div class="mt-3 pt-3 border-t border-shoji flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <button type="button" id="cal-view-jump-btn" class="w-14 h-14 rounded-xl overflow-hidden border border-amberFlame shrink-0">
-                  <img src="${jumpUrl || ''}" alt="Foto saltando" class="w-full h-full object-cover" />
-                </button>
-                <div>
-                  <span class="text-[10px] uppercase tracking-wider font-bold text-amberFlame block">Racha salvada con salto</span>
-                  <p class="text-xs text-sumi">Fotografía saltando subida a las ${formatTime(rec.jumpPhoto.timestamp)}</p>
-                </div>
-              </div>
-              <span class="hanko-stamp px-2 py-1 rounded-xs text-[11px]">跳</span>
-            </div>
-          `;
-        } else if (isRescuable) {
-          jumpHtml = `
-            <button id="cal-rescue-action-btn" type="button" class="mt-2 w-full touch-target rounded-xl bg-terracotta text-washi text-xs font-semibold py-3 px-4">
-              Salvar racha de este día (Foto saltando)
-            </button>
-          `;
-        }
-
-        container.innerHTML = `
-          ${headerHtml}
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            ${thumbsHtml.join('')}
-          </div>
-          ${jumpHtml}
-        `;
-
-        // Eventos para abrir cada foto en pantalla completa
-        container.querySelectorAll('[data-cal-view-slot]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const slotNum = Number(btn.dataset.calViewSlot);
-            openLightbox(dateKey, slotNum);
-          });
         });
-
-        const viewJumpBtn = document.getElementById('cal-view-jump-btn');
-        if (viewJumpBtn) {
-          viewJumpBtn.addEventListener('click', () => openLightbox(dateKey, 'jump'));
+        const data = await res.json();
+        if (!data.ok) {
+          throw new Error(data.error || 'Error de autenticación en la nube');
         }
+        currentUser = data.user;
+        showToast(authMode === 'register'
+          ? 'Usuario registrado en Google Drive ☁️'
+          : `Bienvenido de vuelta, ${currentUser.name}`);
 
-        const rescueBtn = document.getElementById('cal-rescue-action-btn');
-        if (rescueBtn) {
-          rescueBtn.addEventListener('click', () => openCaptureModal(dateKey, 'jump'));
-        }
+        persistSessionLocally();
+        enterApp();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        switchAuthTab(authMode);
       }
+    }
 
-      /* ----------------------------------------------------------------------
-         10. CÁMARA EN VIVO, TEMPORIZADOR Y SUBIDA NATIVA iOS
-         ---------------------------------------------------------------------- */
-      async function startLiveCamera() {
-        const video = document.getElementById('camera-video');
-        const fallback = document.getElementById('camera-fallback-msg');
-        const controls = document.getElementById('live-camera-controls');
+    function logoutUser() {
+      localStorage.removeItem('mitsu_active_session');
+      currentUser = null;
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+    }
 
-        stopLiveCamera();
-        fallback.classList.add('hidden');
-        controls.classList.remove('hidden');
+    function enterApp() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          fallback.classList.remove('hidden');
-          controls.classList.add('hidden');
-          return;
-        }
+      const times = currentUser.notifyTimes || ['10:00', '15:30', '20:30'];
+      document.getElementById('notifyTime1').value = times[0] || '10:00';
+      document.getElementById('notifyTime2').value = times[1] || '15:30';
+      document.getElementById('notifyTime3').value = times[2] || '20:30';
 
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { ideal: uiState.facingMode },
-              width: { ideal: 1280 },
-              height: { ideal: 1600 },
-            },
-            audio: false,
-          });
-          uiState.mediaStream = stream;
-          video.srcObject = stream;
-          video.style.transform = uiState.facingMode === 'user' ? 'scaleX(-1)' : 'scaleX(1)';
-          await video.play();
-        } catch (err) {
-          fallback.classList.remove('hidden');
-          controls.classList.add('hidden');
-        }
-      }
+      updateCloudStatusUI();
+      renderTodayView();
+      renderCalendar();
+      startNotificationScheduler();
+    }
 
-      function stopLiveCamera() {
-        if (uiState.mediaStream) {
-          uiState.mediaStream.getTracks().forEach((t) => t.stop());
-          uiState.mediaStream = null;
-        }
-        const video = document.getElementById('camera-video');
-        if (video) video.srcObject = null;
-      }
+    function updateCloudStatusUI() {
+      document.getElementById('headerUserLabel').textContent =
+        `${currentUser.name} · Google One 400 GB`;
+      document.getElementById('cloudStatusText').innerHTML =
+        `Sesión activa como <b>${currentUser.username}</b>. Tus fotografías y registro se guardan en la carpeta <b>Mitsu_Cloud_400GB</b> de tu cuenta Google One.`;
+    }
 
-      function openCaptureModal(dateKey, slot) {
-        uiState.captureTarget = { dateKey, slot };
-        const rec = ensureDayRecord(dateKey);
-
-        const badgeEl = document.getElementById('capture-badge');
-        const titleEl = document.getElementById('capture-title');
-        const subEl = document.getElementById('capture-subtitle');
-        const jumpOverlay = document.getElementById('jump-guide-overlay');
-        const nativeInput = document.getElementById('native-camera-input');
-
-        if (slot === 'jump') {
-          badgeEl.textContent = 'Rescate de Racha · Mitsu';
-          titleEl.textContent = 'Fotografía saltando';
-          subEl.textContent = 'Sube o toma una foto tuya saltando en el aire para reavivar tu llama.';
-          jumpOverlay.classList.remove('hidden');
-          uiState.facingMode = 'user';
-          uiState.timerEnabled = true;
-          nativeInput.setAttribute('capture', 'user');
-        } else if (slot === 1) {
-          badgeEl.textContent = 'Fotografía 1 · Temática del día';
-          titleEl.textContent = rec.theme.label;
-          subEl.textContent = rec.theme.hint;
-          jumpOverlay.classList.add('hidden');
-          uiState.facingMode = 'environment';
-          uiState.timerEnabled = false;
-          nativeInput.setAttribute('capture', 'environment');
-        } else if (slot === 2) {
-          badgeEl.textContent = 'Fotografía 2 · Temática libre';
-          titleEl.textContent = 'Mirada libre';
-          subEl.textContent = 'Captura cualquier rincón, taza o instante de hoy.';
-          jumpOverlay.classList.add('hidden');
-          uiState.facingMode = 'environment';
-          uiState.timerEnabled = false;
-          nativeInput.setAttribute('capture', 'environment');
-        } else {
-          badgeEl.textContent = 'Fotografía 3 · Autorretrato';
-          titleEl.textContent = 'Uno mismo';
-          subEl.textContent = 'Puede ser selfie, en un espejo o tomada por otra persona.';
-          jumpOverlay.classList.add('hidden');
-          uiState.facingMode = 'user';
-          uiState.timerEnabled = false;
-          nativeInput.setAttribute('capture', 'user');
-        }
-
-        updateTimerButtonUI();
-        document.getElementById('capture-modal').classList.remove('hidden');
-        startLiveCamera();
-      }
-
-      function closeCaptureModal() {
-        uiState.timerRunning = false;
-        document.getElementById('timer-countdown-overlay').classList.add('hidden');
-        stopLiveCamera();
-        document.getElementById('capture-modal').classList.add('hidden');
-      }
-
-      function updateTimerButtonUI() {
-        document.getElementById('timer-btn-label').textContent = uiState.timerEnabled ? '3s: On' : '3s: Off';
-      }
-
-      async function handleCapturedDataUrl(dataUrl) {
-        if (!uiState.captureTarget) return;
-        const { dateKey, slot } = uiState.captureTarget;
-        const rec = ensureDayRecord(dateKey);
-        const now = Date.now();
-        const photoId = `${dateKey}_${slot}_${now}`;
-
-        await savePhotoData(photoId, dataUrl);
-
-        if (slot === 'jump') {
-          rec.rescuedWithJump = true;
-          rec.jumpPhoto = { photoId, timestamp: now };
-          delete rec.missedSimulated;
-          persistState();
-          closeCaptureModal();
-          renderAll();
-          showToast('¡Llama reavivada con tu foto saltando!', 'amber');
-        } else {
-          rec.photos[slot] = { photoId, timestamp: now };
-          persistState();
-          closeCaptureModal();
-          renderAll();
-          const complete = isDayComplete(rec);
-          if (complete) {
-            showToast('¡Tríptico completado! Tu llamita brilla', 'matcha');
-          } else {
-            showToast(`Fotografía ${slot} de 3 guardada`, 'matcha');
-          }
-        }
-      }
-
-      function triggerLiveShutter() {
-        if (uiState.timerRunning) return;
-
-        const captureNow = () => {
-          const video = document.getElementById('camera-video');
-          if (!video || !video.videoWidth) return;
-
-          playShutterSound();
-          const flash = document.getElementById('shutter-flash-overlay');
-          flash.classList.remove('hidden', 'shutter-flash');
-          void flash.offsetWidth;
-          flash.classList.add('shutter-flash');
-
-          const dataUrl = compressImageSource(video, 1080, 0.82);
-          setTimeout(() => {
-            flash.classList.add('hidden');
-            handleCapturedDataUrl(dataUrl);
-          }, 180);
-        };
-
-        if (!uiState.timerEnabled) {
-          captureNow();
-          return;
-        }
-
-        // Temporizador de 3 segundos (ideal para autorretratos o foto saltando)
-        uiState.timerRunning = true;
-        let remaining = 3;
-        const overlay = document.getElementById('timer-countdown-overlay');
-        const numEl = document.getElementById('timer-countdown-number');
-        numEl.textContent = remaining;
-        overlay.classList.remove('hidden');
-
-        const interval = setInterval(() => {
-          remaining--;
-          if (remaining > 0) {
-            numEl.textContent = remaining;
-          } else {
-            clearInterval(interval);
-            overlay.classList.add('hidden');
-            uiState.timerRunning = false;
-            captureNow();
-          }
-        }, 1000);
-      }
-
-      /* ----------------------------------------------------------------------
-         11. VISOR DE PANTALLA COMPLETA (LIGHTBOX)
-         ---------------------------------------------------------------------- */
-      async function openLightbox(dateKey, slot) {
-        const rec = appState.days[dateKey];
-        if (!rec) return;
-
-        let photoMeta = null;
-        let title = '';
-        let subtitle = '';
-
-        if (slot === 'jump') {
-          photoMeta = rec.jumpPhoto;
-          title = 'Fotografía saltando';
-          subtitle = `Rescate de racha · ${formatDisplayDate(dateKey)}`;
-        } else {
-          photoMeta = rec.photos ? rec.photos[slot] : null;
-          title = slot === 1 ? rec.theme.label : slot === 2 ? 'Mirada libre' : 'Autorretrato';
-          subtitle = `Fotografía ${slot} de 3 · ${formatDisplayDate(dateKey)}`;
-        }
-
-        if (!photoMeta) return;
-        const dataUrl = await getPhotoData(photoMeta.photoId);
-        if (!dataUrl) return;
-
-        uiState.lightboxTarget = { dateKey, slot };
-        document.getElementById('lightbox-subtitle').textContent = subtitle;
-        document.getElementById('lightbox-title').textContent = title;
-        document.getElementById('lightbox-img').src = dataUrl;
-        document.getElementById('lightbox-time').textContent = `Capturada a las ${formatTime(photoMeta.timestamp)}`;
-
-        // Solo permitir reemplazar si es el día de hoy
-        const retakeBtn = document.getElementById('lightbox-retake-btn');
-        if (dateKey === getLocalDateKey() && slot !== 'jump') {
-          retakeBtn.classList.remove('hidden');
-        } else {
-          retakeBtn.classList.add('hidden');
-        }
-
-        document.getElementById('lightbox-modal').classList.remove('hidden');
-      }
-
-      function closeLightbox() {
-        document.getElementById('lightbox-modal').classList.add('hidden');
-        uiState.lightboxTarget = null;
-      }
-
-      /* ----------------------------------------------------------------------
-         12. GENERADOR DE ARTE PROCEDURAL EN CANVAS PARA HISTORIAL DE EJEMPLO
-         ---------------------------------------------------------------------- */
-      function generateArtisticSamplePhoto(variant, labelText) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 720;
-        canvas.height = 900;
-        const ctx = canvas.getContext('2d');
-
-        // Fondo cálido papel washi / madera hinoki
-        const palettes = [
-          { bg1: '#EFE9DE', bg2: '#DFD4C3', accent: '#5F7453', secondary: '#B83B2B' },
-          { bg1: '#EAE2D3', bg2: '#D5C6B0', accent: '#C85A32', secondary: '#25221E' },
-          { bg1: '#F3EFE6', bg2: '#E1D9C8', accent: '#365B7D', secondary: '#B89778' },
-          { bg1: '#ECE5D8', bg2: '#D9CEBC', accent: '#6E4730', secondary: '#5F7453' },
-        ];
-        const pal = palettes[variant % palettes.length];
-
-        const grad = ctx.createLinearGradient(0, 0, 720, 900);
-        grad.addColorStop(0, pal.bg1);
-        grad.addColorStop(1, pal.bg2);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 720, 900);
-
-        // Luz diagonal estilo ventana shoji
-        ctx.fillStyle = 'rgba(255, 252, 245, 0.42)';
-        ctx.beginPath();
-        ctx.moveTo(120, 0);
-        ctx.lineTo(620, 0);
-        ctx.lineTo(480, 900);
-        ctx.lineTo(0, 900);
-        ctx.closePath();
-        ctx.fill();
-
-        // Composición central minimalista según variante
-        ctx.save();
-        if (variant % 3 === 0) {
-          // Taza de cerámica matcha vista cenital
-          ctx.fillStyle = 'rgba(37, 34, 30, 0.08)';
-          ctx.beginPath();
-          ctx.arc(372, 468, 175, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#2A2723';
-          ctx.beginPath();
-          ctx.arc(360, 450, 170, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = pal.accent;
-          ctx.beginPath();
-          ctx.arc(360, 450, 146, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Espuma sutil de matcha
-          ctx.strokeStyle = 'rgba(246, 243, 236, 0.45)';
-          ctx.lineWidth = 6;
-          ctx.beginPath();
-          ctx.arc(360, 450, 88, 0.3, 4.9);
-          ctx.stroke();
-        } else if (variant % 3 === 1) {
-          // Arquitectura Shoji y rama minimalista
-          ctx.strokeStyle = '#6E4730';
-          ctx.lineWidth = 10;
-          ctx.strokeRect(140, 150, 440, 560);
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(360, 150);
-          ctx.lineTo(360, 710);
-          ctx.moveTo(140, 336);
-          ctx.lineTo(580, 336);
-          ctx.moveTo(140, 522);
-          ctx.lineTo(580, 522);
-          ctx.stroke();
-
-          ctx.fillStyle = pal.secondary;
-          ctx.beginPath();
-          ctx.arc(430, 260, 36, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // Silueta geométrica wabi-sabi (autorretrato / sombra)
-          ctx.fillStyle = '#25221E';
-          ctx.beginPath();
-          ctx.arc(360, 340, 74, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.ellipse(360, 560, 138, 150, 0, Math.PI, 0);
-          ctx.fill();
-
-          ctx.strokeStyle = pal.accent;
-          ctx.lineWidth = 5;
-          ctx.strokeRect(190, 190, 340, 460);
-        }
-        ctx.restore();
-
-        // Sello minimalista en esquina
-        ctx.fillStyle = 'rgba(37, 34, 30, 0.55)';
-        ctx.font = '500 22px sans-serif';
-        ctx.fillText(`Mitsu 三つ · ${labelText}`, 48, 845);
-
-        return canvas.toDataURL('image/jpeg', 0.8);
-      }
-
-      /* ----------------------------------------------------------------------
-         13. ACCIONES DE SIMULACIÓN Y PRUEBAS
-         ---------------------------------------------------------------------- */
-      async function seedExampleHistory(includeYesterday = true) {
-        const todayKey = getLocalDateKey();
-        const offsets = includeYesterday ? [-4, -3, -2, -1] : [-5, -4, -3, -2];
-
-        for (let i = 0; i < offsets.length; i++) {
-          const dKey = addDaysToKey(todayKey, offsets[i]);
-          const theme = generateRandomTheme();
-          const baseTs = parseLocalDateKey(dKey).getTime() + 11 * 3600 * 1000;
-
-          const p1 = `${dKey}_1_sample`;
-          const p2 = `${dKey}_2_sample`;
-          const p3 = `${dKey}_3_sample`;
-
-          await savePhotoData(p1, generateArtisticSamplePhoto(i, theme.label));
-          await savePhotoData(p2, generateArtisticSamplePhoto(i + 1, 'Libre'));
-          await savePhotoData(p3, generateArtisticSamplePhoto(i + 2, 'Autorretrato'));
-
-          appState.days[dKey] = {
-            theme,
-            photos: {
-              1: { photoId: p1, timestamp: baseTs },
-              2: { photoId: p2, timestamp: baseTs + 3600 * 1000 },
-              3: { photoId: p3, timestamp: baseTs + 7200 * 1000 },
-            },
-            rescuedWithJump: false,
-            jumpPhoto: null,
-          };
-        }
-
-        if (!includeYesterday) {
-          const yesterdayKey = addDaysToKey(todayKey, -1);
-          appState.days[yesterdayKey] = {
-            theme: generateRandomTheme(),
-            photos: {},
-            rescuedWithJump: false,
-            jumpPhoto: null,
-            missedSimulated: true,
-          };
-        }
-
-        ensureDayRecord(todayKey);
-        persistState();
-      }
-
-      /* ----------------------------------------------------------------------
-         14. NAVEGACIÓN ENTRE PESTAÑAS Y CONFIGURACIÓN DE EVENTOS
-         ---------------------------------------------------------------------- */
-      function switchTab(tabName) {
-        uiState.activeTab = tabName;
-
-        document.getElementById('view-today').classList.toggle('hidden', tabName !== 'today');
-        document.getElementById('view-calendar').classList.toggle('hidden', tabName !== 'calendar');
-        document.getElementById('view-settings').classList.toggle('hidden', tabName !== 'settings');
-
-        document.querySelectorAll('.nav-tab').forEach((btn) => {
-          const active = btn.dataset.tab === tabName;
-          btn.classList.toggle('text-sumi', active);
-          btn.classList.toggle('font-semibold', active);
-          btn.classList.toggle('text-sumiMuted', !active);
-        });
-
-        document.getElementById('main-scroll').scrollTop = 0;
-
-        if (tabName === 'calendar') {
-          renderCalendarView();
-        }
-      }
-
-      async function renderAll() {
-        renderStreakHeader();
-        await renderTodayView();
-        if (uiState.activeTab === 'calendar') {
-          renderCalendarView();
-        }
-      }
-
-      function bindEvents() {
-        // Navegación inferior
-        document.querySelectorAll('.nav-tab').forEach((btn) => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
-
-        // Botón de racha en encabezado
-        document.getElementById('streak-pill-btn').addEventListener('click', () => {
-          const info = computeStreakStatus();
-          if (info.status === 'rescuable' && info.rescuableDateKey) {
-            openCaptureModal(info.rescuableDateKey, 'jump');
-          } else {
-            switchTab('calendar');
-          }
-        });
-
-        // Botón "Salvar racha (Foto saltando)" en vista Hoy
-        document.getElementById('open-rescue-btn').addEventListener('click', () => {
-          const info = computeStreakStatus();
-          const targetDate = info.rescuableDateKey || addDaysToKey(getLocalDateKey(), -1);
-          openCaptureModal(targetDate, 'jump');
-        });
-
-        // Clic en cualquiera de las 3 tarjetas fotográficas de Hoy
-        [1, 2, 3].forEach((slot) => {
-          document.getElementById(`slot-card-${slot}`).addEventListener('click', () => {
-            const todayKey = getLocalDateKey();
-            const rec = ensureDayRecord(todayKey);
-            if (rec.photos && rec.photos[slot]) {
-              openLightbox(todayKey, slot);
-            } else {
-              openCaptureModal(todayKey, slot);
+    function compressImageFile(file, maxDim = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
             }
-          });
-        });
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-        // Controles del modal de cámara
-        document.getElementById('close-capture-btn').addEventListener('click', closeCaptureModal);
-        document.getElementById('shutter-btn').addEventListener('click', triggerLiveShutter);
+    async function uploadPhotoToCloud(dateKey, slotName, base64) {
+      const cloudUrl = getCloudUrl();
+      const res = await fetch(cloudUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'upload_photo',
+          username: currentUser.username,
+          dateKey: dateKey,
+          slot: slotName,
+          base64: base64
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Error subiendo foto a Google Drive');
+      return { url: data.imageUrl, storedIn: 'google_drive' };
+    }
 
-        document.getElementById('switch-camera-btn').addEventListener('click', () => {
-          uiState.facingMode = uiState.facingMode === 'environment' ? 'user' : 'environment';
-          startLiveCamera();
-        });
+    async function handlePhotoCapture(slotNum, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
-        document.getElementById('timer-toggle-btn').addEventListener('click', () => {
-          uiState.timerEnabled = !uiState.timerEnabled;
-          updateTimerButtonUI();
-        });
+      const todayKey = getTodayKey();
+      const dayData = getOrCreateDailyTheme(todayKey);
 
-        // Inputs de archivo (Cámara nativa iOS y Carrete)
-        const handleFileSelection = async (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          try {
-            const compressed = await readFileAndCompress(file);
-            await handleCapturedDataUrl(compressed);
-          } catch (err) {
-            showToast('No se pudo procesar la imagen', 'terracotta');
-          } finally {
-            e.target.value = '';
-          }
+      showToast(`Subiendo fotografía ${slotNum} a Google Drive...`);
+      try {
+        const base64 = await compressImageFile(file);
+        const uploaded = await uploadPhotoToCloud(todayKey, `foto_${slotNum}`, base64);
+
+        dayData.photos[slotNum] = {
+          url: uploaded.url,
+          preview: base64,
+          storedIn: uploaded.storedIn,
+          at: new Date().toISOString()
         };
 
-        document.getElementById('native-camera-input').addEventListener('change', handleFileSelection);
-        document.getElementById('gallery-file-input').addEventListener('change', handleFileSelection);
+        const count = Object.keys(dayData.photos).length;
+        if (count >= 3 && !dayData.completed) {
+          dayData.completed = true;
+          recalculateStreak();
+          showToast('¡Tríptico completado en la nube! Llamita encendida 🔥');
+        } else {
+          showToast('Foto guardada en Google Drive (400 GB) ☁️');
+        }
 
-        // Lightbox
-        document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
-        document.getElementById('lightbox-retake-btn').addEventListener('click', () => {
-          if (!uiState.lightboxTarget) return;
-          const { dateKey, slot } = uiState.lightboxTarget;
-          closeLightbox();
-          openCaptureModal(dateKey, slot);
-        });
+        await syncUserToCloud(false);
+        renderTodayView();
+        renderCalendar();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        event.target.value = '';
+      }
+    }
 
-        // Navegación del Calendario
-        document.getElementById('cal-prev-btn').addEventListener('click', () => {
-          uiState.calendarMonth--;
-          if (uiState.calendarMonth < 0) {
-            uiState.calendarMonth = 11;
-            uiState.calendarYear--;
-          }
-          renderCalendarView();
-        });
+    async function handleJumpRescue(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
-        document.getElementById('cal-next-btn').addEventListener('click', () => {
-          uiState.calendarMonth++;
-          if (uiState.calendarMonth > 11) {
-            uiState.calendarMonth = 0;
-            uiState.calendarYear++;
-          }
-          renderCalendarView();
-        });
+      const yesterdayKey = getYesterdayKey();
+      showToast('Subiendo foto saltando para salvar tu racha...');
 
-        // Herramientas de Simulación en Ajustes
-        document.getElementById('demo-missed-yesterday-btn').addEventListener('click', async () => {
-          await seedExampleHistory(false);
-          await renderAll();
-          switchTab('today');
-          showToast('Ayer simulado como perdido · Salva tu racha saltando', 'terracotta');
-        });
+      try {
+        const base64 = await compressImageFile(file);
+        const uploaded = await uploadPhotoToCloud(yesterdayKey, 'rescate_salto', base64);
 
-        document.getElementById('demo-reroll-theme-btn').addEventListener('click', async () => {
-          const todayKey = getLocalDateKey();
-          const rec = ensureDayRecord(todayKey);
-          const prevKey = rec.theme ? rec.theme.key : null;
-          rec.theme = generateRandomTheme(prevKey);
-          persistState();
-          await renderAll();
-          switchTab('today');
-          showToast(`Nueva temática: ${rec.theme.label}`, 'amber');
-        });
+        if (!currentUser.days[yesterdayKey]) {
+          currentUser.days[yesterdayKey] = {
+            theme: 'Rescate saltando',
+            photos: {},
+            completed: false,
+            rescued: true
+          };
+        }
+        currentUser.days[yesterdayKey].rescued = true;
+        currentUser.days[yesterdayKey].jumpPhoto = {
+          url: uploaded.url,
+          preview: base64,
+          storedIn: uploaded.storedIn
+        };
 
-        document.getElementById('demo-seed-history-btn').addEventListener('click', async () => {
-          await seedExampleHistory(true);
-          await renderAll();
-          switchTab('calendar');
-          showToast('Historial de ejemplo cargado en el calendario', 'matcha');
-        });
+        recalculateStreak();
+        await syncUserToCloud(false);
+        renderTodayView();
+        renderCalendar();
+        showToast('¡Racha salvada en Google Drive! 🔥');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        event.target.value = '';
+      }
+    }
 
-        document.getElementById('demo-reset-btn').addEventListener('click', async () => {
-          await clearAllPhotosDB();
-          appState = { days: {} };
-          ensureDayRecord(getLocalDateKey());
-          persistState();
-          await renderAll();
-          switchTab('today');
-          showToast('Datos reiniciados correctamente', 'amber');
-        });
+    function recalculateStreak() {
+      let streak = 0;
+      const cursor = new Date();
+      const todayKey = dateKeyFromDate(cursor);
+      const todayEntry = currentUser.days && currentUser.days[todayKey];
+
+      if (!(todayEntry && (todayEntry.completed || todayEntry.rescued))) {
+        cursor.setDate(cursor.getDate() - 1);
       }
 
-      /* ----------------------------------------------------------------------
-         15. INICIALIZACIÓN DE LA APLICACIÓN
-         ---------------------------------------------------------------------- */
-      window.addEventListener('DOMContentLoaded', async () => {
-        await openPhotoDB();
-        loadState();
-        ensureDayRecord(getLocalDateKey());
-        bindEvents();
-        await renderAll();
+      while (true) {
+        const k = dateKeyFromDate(cursor);
+        const entry = currentUser.days && currentUser.days[k];
+        if (entry && (entry.completed || entry.rescued)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+
+      currentUser.streak = streak;
+    }
+
+    function checkNeedsRescue() {
+      const yesterdayKey = getYesterdayKey();
+      const yEntry = currentUser.days && currentUser.days[yesterdayKey];
+      const hasHistoryBeforeYesterday = Object.keys(currentUser.days || {}).some(k => k < yesterdayKey);
+      if (!hasHistoryBeforeYesterday) return false;
+      return !(yEntry && (yEntry.completed || yEntry.rescued));
+    }
+
+    async function syncUserToCloud(notifyUser) {
+      persistSessionLocally();
+      const cloudUrl = getCloudUrl();
+
+      const lightDays = {};
+      Object.entries(currentUser.days || {}).forEach(([k, val]) => {
+        const lightPhotos = {};
+        Object.entries(val.photos || {}).forEach(([slot, p]) => {
+          lightPhotos[slot] = { url: p.url, storedIn: p.storedIn, at: p.at };
+        });
+        lightDays[k] = {
+          theme: val.theme,
+          color: val.color || null,
+          completed: !!val.completed,
+          rescued: !!val.rescued,
+          photos: lightPhotos,
+          jumpPhoto: val.jumpPhoto ? { url: val.jumpPhoto.url } : null
+        };
       });
+
+      const res = await fetch(cloudUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'sync_state',
+          username: currentUser.username,
+          streak: currentUser.streak || 0,
+          notifyTimes: currentUser.notifyTimes || ['10:00', '15:30', '20:30'],
+          days: lightDays
+        })
+      });
+      const data = await res.json();
+      if (notifyUser) {
+        showToast(data.ok ? 'Sincronizado con Google Drive ☁️' : (data.error || 'Error al sincronizar'));
+      }
+    }
+
+    function renderTodayView() {
+      const todayKey = getTodayKey();
+      const dayData = getOrCreateDailyTheme(todayKey);
+      recalculateStreak();
+
+      const now = new Date();
+      document.getElementById('todayDateLabel').textContent =
+        now.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+
+      document.getElementById('dailyThemeTitle').textContent = dayData.theme;
+      document.getElementById('slot1Subtitle').textContent =
+        dayData.theme === 'Color' && dayData.color
+          ? `Color del día: ${dayData.color.name.toUpperCase()}`
+          : `Temática: ${dayData.theme}`;
+
+      const colorChip = document.getElementById('dailyColorChip');
+      if (dayData.theme === 'Color' && dayData.color) {
+        colorChip.classList.remove('hidden');
+        document.getElementById('dailyColorDot').style.backgroundColor = dayData.color.hex;
+        document.getElementById('dailyColorName').textContent = `Color ${dayData.color.name}`;
+      } else {
+        colorChip.classList.add('hidden');
+      }
+
+      const photoCount = Object.keys(dayData.photos || {}).length;
+      document.getElementById('progressFraction').textContent = `${photoCount} / 3 fotos`;
+
+      const streak = currentUser.streak || 0;
+      document.getElementById('streakCount').textContent = streak;
+      document.getElementById('streakPill').classList.toggle('lit', streak > 0 || dayData.completed);
+
+      document.getElementById('rescueBanner').classList.toggle('hidden', !checkNeedsRescue());
+
+      [1, 2, 3].forEach(num => {
+        const photo = dayData.photos && dayData.photos[num];
+        const frame = document.getElementById(`frame${num}`);
+        const badge = document.getElementById(`badge${num}`);
+
+        if (photo) {
+          badge.textContent = 'Lista ✓';
+          badge.classList.add('done');
+          frame.classList.add('has-img');
+          const imgSrc = photo.preview || photo.url;
+          frame.innerHTML = `<img src="${imgSrc}" alt="Foto ${num}" /><span class="cloud-pill">☁️ Google Drive</span>`;
+        } else {
+          badge.textContent = 'Pendiente';
+          badge.classList.remove('done');
+          frame.classList.remove('has-img');
+        }
+      });
+    }
+
+    function changeMonth(delta) {
+      calCursor.setMonth(calCursor.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = calCursor.getFullYear();
+      const month = calCursor.getMonth();
+      const label = new Date(year, month, 1).toLocaleDateString('es-MX', {
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('calMonthLabel').textContent =
+        label.charAt(0).toUpperCase() + label.slice(1);
+
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = getTodayKey();
+
+      for (let i = 0; i < firstDow; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const entry = currentUser.days && currentUser.days[k];
+        const cell = document.createElement('button');
+        cell.className = 'cal-day';
+        if (k === todayKey) cell.classList.add('today');
+        if (entry && entry.completed) cell.classList.add('completed');
+        else if (entry && entry.rescued) cell.classList.add('rescued');
+
+        cell.innerHTML = `<span>${d}</span>${
+          entry && entry.rescued ? '<span class="mini-dot">🔥</span>' : ''
+        }`;
+        cell.onclick = () => showDayDetail(k);
+        grid.appendChild(cell);
+      }
+    }
+
+    function showDayDetail(dateKey) {
+      const entry = currentUser.days && currentUser.days[dateKey];
+      const card = document.getElementById('dayDetailCard');
+      if (!entry) {
+        card.classList.add('hidden');
+        showToast('Sin registros en este día');
+        return;
+      }
+
+      card.classList.remove('hidden');
+      document.getElementById('detailDateTitle').textContent = `Registro · ${dateKey}`;
+      document.getElementById('detailThemeText').textContent = entry.rescued
+        ? 'Racha salvada con fotografía saltando 🔥'
+        : `Temática: ${entry.theme}${entry.color ? ' (' + entry.color.name + ')' : ''}`;
+
+      const grid = document.getElementById('detailPhotosGrid');
+      grid.innerHTML = '';
+
+      const items = [
+        entry.photos && entry.photos[1],
+        entry.photos && entry.photos[2],
+        entry.photos && entry.photos[3],
+        entry.jumpPhoto
+      ].filter(Boolean);
+
+      items.forEach(item => {
+        const img = document.createElement('img');
+        img.src = item.preview || item.url;
+        img.style.width = '100%';
+        img.style.aspectRatio = '1/1';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '10px';
+        grid.appendChild(img);
+      });
+    }
+
+    function saveNotifyTimes() {
+      currentUser.notifyTimes = [
+        document.getElementById('notifyTime1').value,
+        document.getElementById('notifyTime2').value,
+        document.getElementById('notifyTime3').value
+      ];
+      syncUserToCloud(false);
+      showToast('Horarios de aviso guardados');
+    }
+
+    async function requestIosNotifications() {
+      if (!('Notification' in window)) {
+        showToast('En iPhone: pulsa Compartir -> Añadir a pantalla de inicio primero');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        showToast('Notificaciones activadas en tu iPhone 🔔');
+        sendTestNotification();
+      } else {
+        showToast('Permiso denegado. Actívalo en Ajustes -> Notificaciones -> Mitsu');
+      }
+    }
+
+    function sendTestNotification() {
+      const todayData = getOrCreateDailyTheme(getTodayKey());
+      const count = Object.keys(todayData.photos || {}).length;
+      const body = `Llevas ${count}/3 fotos hoy. Temática: ${todayData.theme}${
+        todayData.color ? ' (' + todayData.color.name + ')' : ''
+      }.`;
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('☕ Mitsu (三つ) — Recordatorio', { body });
+      } else {
+        showToast('☕ Mitsu: ' + body);
+      }
+    }
+
+    function startNotificationScheduler() {
+      clearInterval(window.__notifyLoop);
+      window.__notifyLoop = setInterval(() => {
+        if (!currentUser) return;
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        if (hhmm === lastNotifiedMinute) return;
+
+        const times = currentUser.notifyTimes || [];
+        if (times.includes(hhmm)) {
+          lastNotifiedMinute = hhmm;
+          const todayData = getOrCreateDailyTheme(getTodayKey());
+          if (!todayData.completed) {
+            sendTestNotification();
+          }
+        }
+      }, 20000);
+    }
+
+    function downloadIosCalendarAlarms() {
+      const t = (document.getElementById('notifyTime3').value || '20:30').replace(':', '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mitsu App//ES',
+        'BEGIN:VEVENT',
+        'SUMMARY:☕ Mitsu (三つ) — Tomar mis 3 fotos del día',
+        'DESCRIPTION:Recuerda capturar tu foto temática, tu foto libre y tu autorretrato para mantener encendida tu llamita.',
+        `DTSTART:20261126T${t}00`,
+        'RRULE:FREQ=DAILY',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Hora de tus 3 fotos en Mitsu',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Recordatorio_Diario_Mitsu.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Abre el archivo descargado para añadir el aviso diario en iOS');
+    }
+
+    function simulateMissedYesterday() {
+      const yKey = getYesterdayKey();
+      const twoDaysAgo = new Date();
+      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+      const oldKey = dateKeyFromDate(twoDaysAgo);
+
+      currentUser.days[oldKey] = { theme: 'Árbol', completed: true, rescued: false, photos: {} };
+      delete currentUser.days[yKey];
+      renderTodayView();
+      renderCalendar();
+      switchTab('Today');
+      showToast('Simulación lista: prueba salvar tu racha saltando');
+    }
+
+    function switchTab(tabName) {
+      ['Today', 'Calendar', 'Notify', 'Cloud'].forEach(t => {
+        document.getElementById(`view${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`nav${t}`).classList.toggle('active', t === tabName);
+      });
+    }
+
+    (function init() {
+      const currentUrl = getCloudUrl();
+      document.getElementById('cloudUrlInput').value = currentUrl;
+      document.getElementById('cloudUrlSettings').value = currentUrl;
+
+      const session = localStorage.getItem('mitsu_active_session');
+      if (session) {
+        try {
+          currentUser = JSON.parse(session);
+          enterApp();
+        } catch (e) {
+          localStorage.removeItem('mitsu_active_session');
+        }
+      }
     })();
   </script>
 </body>
